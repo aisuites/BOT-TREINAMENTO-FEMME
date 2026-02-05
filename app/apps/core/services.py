@@ -585,16 +585,19 @@ class ConvenioService:
             True se sucesso, False se erro
         """
         try:
-            embedding_service = EmbeddingService()
-            
             if not chunk.content or len(chunk.content.strip()) < 10:
                 logger.warning(f'Chunk {chunk.id} sem conteúdo suficiente para embedding')
                 return False
             
-            embedding_service.generate_embedding_for_chunk(chunk)
+            # Usar o método generate_embedding() do próprio modelo
+            sucesso = chunk.generate_embedding()
             
-            logger.info(f'Embedding gerado para chunk: {chunk.title}')
-            return True
+            if sucesso:
+                logger.info(f'Embedding gerado para chunk: {chunk.title}')
+            else:
+                logger.warning(f'Falha ao gerar embedding para chunk {chunk.id}')
+            
+            return sucesso
             
         except Exception as e:
             logger.error(f'Erro ao gerar embedding para chunk {chunk.id}: {e}')
