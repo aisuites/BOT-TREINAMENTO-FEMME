@@ -72,6 +72,28 @@ async function gerarEmbeddingChunk(chunkId) {
   const btn = document.querySelector(`[data-chunk-id="${chunkId}"]`);
   if (!btn) return;
   
+  // Validar conteúdo antes de gerar embedding
+  const contentTextarea = document.getElementById(`content_${chunkId}`);
+  if (contentTextarea) {
+    // Se estiver usando CKEditor
+    let content = '';
+    if (typeof CKEDITOR !== 'undefined' && CKEDITOR.instances[`content_${chunkId}`]) {
+      content = CKEDITOR.instances[`content_${chunkId}`].getData();
+    } else {
+      content = contentTextarea.value;
+    }
+    
+    // Remover tags HTML para contar caracteres reais
+    const tempDiv = document.createElement('div');
+    tempDiv.innerHTML = content;
+    const textContent = (tempDiv.textContent || tempDiv.innerText || '').trim();
+    
+    if (textContent.length < 10) {
+      alert('⚠️ O chunk precisa ter pelo menos 10 caracteres de conteúdo para gerar o embedding.\n\nPor favor, preencha o conteúdo e salve antes de gerar o embedding.');
+      return;
+    }
+  }
+  
   const textoOriginal = btn.innerHTML;
   btn.disabled = true;
   btn.innerHTML = '<span class="spinner-small"></span> Gerando...';
@@ -91,17 +113,17 @@ async function gerarEmbeddingChunk(chunkId) {
     const data = await response.json();
     
     if (data.success) {
-      alert(data.message);
+      alert('✅ ' + data.message);
       // Recarregar página para atualizar status
       window.location.reload();
     } else {
-      alert('Erro: ' + (data.error || 'Erro desconhecido'));
+      alert('❌ Erro: ' + (data.error || 'Erro desconhecido'));
       btn.disabled = false;
       btn.innerHTML = textoOriginal;
     }
   } catch (error) {
     console.error('Erro ao gerar embedding:', error);
-    alert('Erro ao gerar embedding. Tente novamente.');
+    alert('❌ Erro ao gerar embedding. Tente novamente.');
     btn.disabled = false;
     btn.innerHTML = textoOriginal;
   }

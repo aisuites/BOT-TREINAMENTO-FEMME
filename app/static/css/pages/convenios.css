@@ -699,12 +699,62 @@
   color: var(--text-secondary);
 }
 
+/* Messages Container */
+.messages-container {
+  margin-bottom: 20px;
+  animation: slideDown 0.3s ease-out;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 /* Alerts */
 .alert {
   padding: 14px 16px;
   border-radius: var(--radius-md);
-  margin-bottom: 20px;
+  margin-bottom: 12px;
   font-size: 14px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.alert-dismissible {
+  padding-right: 40px;
+}
+
+.alert-close {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+  opacity: 0.6;
+  transition: opacity 0.2s;
+  padding: 0;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.alert-close:hover {
+  opacity: 1;
 }
 
 .alert-error {
@@ -723,6 +773,12 @@
   background: #e8f5e9;
   border: 1px solid #66bb6a;
   color: #2e7d32;
+}
+
+.alert-info {
+  background: #e3f2fd;
+  border: 1px solid #42a5f5;
+  color: #1565c0;
 }
 
 .alert strong {
