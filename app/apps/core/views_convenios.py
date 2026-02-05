@@ -239,7 +239,7 @@ def chunk_editar(request, chunk_id):
                 **form.cleaned_data
             )
             messages.success(request, 'Chunk atualizado com sucesso!')
-            return redirect('convenio_editar', convenio_id=chunk.convenio.id) + '?aba=chunks'
+            return redirect(f'/convenios/{chunk.convenio.id}/?aba=chunks')
     else:
         form = ChunkForm(instance=chunk)
     
@@ -282,7 +282,7 @@ def chunk_editar_inline(request, chunk_id):
         logger.error(f'Erro ao atualizar chunk inline: {e}')
         messages.error(request, f'Erro ao atualizar chunk: {str(e)}')
     
-    return redirect('convenio_editar', convenio_id=convenio.id) + '?aba=chunks'
+    return redirect(f'/convenios/{convenio.id}/?aba=chunks')
 
 
 @login_required
@@ -312,7 +312,7 @@ def chunk_criar(request, convenio_id):
                 )
                 
                 messages.success(request, f'Chunk "{chunk.title}" criado com sucesso!')
-                return redirect('convenio_editar', convenio_id=convenio.id) + '?aba=chunks'
+                return redirect(f'/convenios/{convenio.id}/?aba=chunks')
                 
             except Exception as e:
                 logger.error(f'Erro ao criar chunk: {e}')
