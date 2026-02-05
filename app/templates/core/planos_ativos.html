@@ -1,0 +1,123 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Planos Ativos - FEMME Integra{% endblock %}
+
+{% block extra_css %}
+  <link rel="stylesheet" href="{% static 'css/pages/planos_ativos.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="page container">
+  
+  <!-- Page Header -->
+  <section class="mb-6">
+    <h1 class="text-3xl font-bold text-purple mb-2">Planos Ativos</h1>
+    <p class="text-base text-muted" style="max-width: 640px;">
+      Consulte rapidamente os convênios e planos ativos por unidade. 
+      A busca utiliza integrações oficiais (FEMME + AWS) e exibe até 10 itens por página.
+    </p>
+  </section>
+
+  <!-- Card de Filtros e Resultados -->
+  <article class="card">
+    <header class="card-header">
+      <div>
+        <h2 class="card-title">Buscar planos por unidade e convênio</h2>
+        <p class="card-subtitle">
+          Selecione a unidade, escolha o convênio e visualize os planos ativos cadastrados.
+        </p>
+      </div>
+      <span class="badge badge-soft">Integração segura</span>
+    </header>
+
+    <!-- Filtros -->
+    <div class="filters-grid">
+      <!-- Unidade -->
+      <div class="field-group">
+        <label for="sel-unidade" class="field-label">Unidade</label>
+        <select id="sel-unidade">
+          <option value="">Carregando unidades…</option>
+        </select>
+      </div>
+      
+      <!-- Convênio + Botão Buscar -->
+      <div class="field-group">
+        <label for="sel-convenio" class="field-label">Convênio</label>
+        <div class="flex gap-3 items-end">
+          <select id="sel-convenio" class="flex-1" disabled>
+            <option value="">Selecione uma unidade…</option>
+          </select>
+          <button id="btn-buscar" class="btn btn-primary" disabled>
+            Buscar planos
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Filtro de Busca (aparece após carregar planos) -->
+    <div class="field-group" style="margin-top: 10px;">
+      <label for="search-plano" class="field-label">Filtrar planos</label>
+      <input type="text" 
+             id="search-plano" 
+             class="field-input is-hidden" 
+             placeholder="Digite parte do nome, ID ou status" />
+      <p class="helper-text">
+        Use o filtro para localizar rapidamente. 
+        Mostramos até <strong>10 itens por página</strong> e você pode navegar pela paginação abaixo.
+      </p>
+    </div>
+
+    <!-- Loading -->
+    <div id="loading-msg" class="is-hidden flex items-center gap-2">
+      <span class="spinner"></span>
+      <span>Carregando planos...</span>
+    </div>
+
+    <!-- Mensagem de Erro -->
+    <div id="error-msg" class="error-box is-hidden"></div>
+
+    <!-- Tabela de Resultados -->
+    <div id="results-container" class="is-hidden">
+      <table class="planos-table">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Nome do Plano</th>
+            <th>Unidade</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody id="planos-tbody">
+          <!-- Preenchido via JavaScript -->
+        </tbody>
+      </table>
+
+      <!-- Paginação -->
+      <div id="pagination-controls" class="pagination-controls is-hidden">
+        <button id="btn-prev" class="btn btn-secondary btn-sm">
+          ← Anterior
+        </button>
+        <span id="page-info" class="pagination-info">Página 1 de 1</span>
+        <button id="btn-next" class="btn btn-secondary btn-sm">
+          Próxima →
+        </button>
+      </div>
+    </div>
+
+  </article>
+
+</div>
+{% endblock %}
+
+{% block extra_js %}
+  <script>
+    // Passar URLs Django para JavaScript
+    window.PLANOS_URLS = {
+      unidades: "{% url 'core:planos-unidades' %}",
+      convenios: "{% url 'core:planos-convenios' %}",
+      planos: "{% url 'core:planos-lista' %}"
+    };
+  </script>
+  <script src="{% static 'js/pages/planos_ativos.js' %}?v={{ timestamp|default:'20260110-2141' }}" defer></script>
+{% endblock %}

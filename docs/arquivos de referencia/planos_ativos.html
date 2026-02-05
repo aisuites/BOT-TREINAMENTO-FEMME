@@ -1,0 +1,594 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>FEMME - Planos Ativos</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --femme-purple: #58236d;
+      --femme-purple-soft: #b8a1c6;
+      --femme-bg: #fefefe;
+      --femme-text: #333333;
+      --femme-border: #e7e3ee;
+      --femme-shadow: 0 10px 30px rgba(88, 35, 109, 0.08);
+      --radius-lg: 16px;
+      --radius-pill: 999px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Quicksand", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--femme-bg);
+      color: var(--femme-text);
+      line-height: 1.5;
+    }
+    a { color: inherit; text-decoration: none; }
+    .app-shell { min-height: 100vh; display: flex; flex-direction: column; }
+    header {
+      border-bottom: 1px solid var(--femme-border);
+      background-color: #ffffff;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-logo {
+      width: 40px; height: 40px; border-radius: 40% 60% 55% 45%;
+      background: radial-gradient(circle at 30% 30%, #b8a1c6 0, #58236d 55%, #32123f 100%);
+      position: relative; overflow: hidden;
+    }
+    .brand-logo::after {
+      content: ""; position: absolute; inset: 9px; border-radius: 50%; border: 1px solid rgba(254,254,254,0.5); opacity: 0.8;
+    }
+    .brand-name { font-weight: 700; font-size: 1.1rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--femme-purple); }
+    .brand-subtitle { font-size: 0.8rem; color: #7a7a7a; }
+    .header-menu {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      flex: 1;
+    }
+    .dropdown { position: relative; }
+    .dropdown-toggle {
+      border: none;
+      border-radius: var(--radius-pill);
+      padding: 9px 20px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--femme-purple);
+      color: #ffffff;
+      box-shadow: 0 6px 16px rgba(88, 35, 109, 0.25);
+      transition: transform 0.08s ease, box-shadow 0.12s ease, background-color 0.12s ease;
+      white-space: nowrap;
+    }
+    .dropdown-toggle:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 20px rgba(88, 35, 109, 0.3);
+      background-color: #4a1d5d;
+    }
+    .dropdown-toggle::after { content: "▾"; font-size: 0.75rem; opacity: 0.9; }
+    .dropdown-menu {
+      position: absolute;
+      top: 110%;
+      right: 0;
+      min-width: 230px;
+      background-color: #ffffff;
+      border-radius: 14px;
+      box-shadow: 0 12px 30px rgba(26, 10, 32, 0.18);
+      border: 1px solid rgba(184, 161, 198, 0.45);
+      padding: 6px 0;
+      display: none;
+      z-index: 20;
+    }
+    .dropdown-menu.open { display: block; }
+    .dropdown-menu ul { list-style: none; }
+    .dropdown-menu li { border-bottom: 1px solid rgba(231, 227, 238, 0.7); }
+    .dropdown-menu li:last-child { border-bottom: none; }
+    .dropdown-menu a {
+      display: block;
+      padding: 9px 16px;
+      font-size: 0.9rem;
+      color: var(--femme-text);
+      transition: background-color 0.12s ease, color 0.12s ease;
+    }
+    .dropdown-menu a:hover { background-color: rgba(88,35,109,0.06); color: var(--femme-purple); }
+    .user-menu { display: flex; align-items: center; gap: 10px; }
+    .user-avatar {
+      width: 36px; height: 36px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--femme-purple-soft), var(--femme-purple));
+      display: flex; align-items: center; justify-content: center;
+      color: #ffffff; font-weight: 600; font-size: 0.9rem;
+      box-shadow: 0 4px 10px rgba(88, 35, 109, 0.25);
+    }
+    main { flex: 1; }
+    .page {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 24px 20px 40px;
+      position: relative;
+    }
+    .page::before {
+      content: "";
+      position: fixed;
+      right: -120px;
+      top: 120px;
+      width: 360px;
+      height: 360px;
+      background: radial-gradient(circle at 10% 10%, rgba(184, 161, 198, 0.35), transparent 60%);
+      opacity: 0.8;
+      z-index: -1;
+    }
+    .page::after {
+      content: "";
+      position: fixed;
+      left: -160px;
+      bottom: -40px;
+      width: 420px;
+      height: 260px;
+      background: radial-gradient(circle at 30% 30%, rgba(88, 35, 109, 0.12), transparent 65%);
+      opacity: 0.9;
+      z-index: -1;
+    }
+    .page-title { font-size: 2rem; font-weight: 700; color: var(--femme-purple); margin-bottom: 6px; }
+    .page-subtitle { font-size: 0.98rem; color: #666; max-width: 640px; }
+    .card {
+      background-color: #ffffff;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--femme-shadow);
+      padding: 20px 22px;
+      border: 1px solid rgba(184,161,198,0.25);
+      margin-bottom: 22px;
+    }
+    .card-header {
+      margin-bottom: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .card-title { font-size: 1.1rem; font-weight: 600; color: var(--femme-purple); }
+    .card-subtitle { font-size: 0.9rem; color: #777; }
+    .badge-soft { border-radius: var(--radius-pill); padding: 3px 10px; font-size: 0.75rem; font-weight: 600; background: rgba(184,161,198,0.15); color: var(--femme-purple); }
+    .filters-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 14px;
+      margin-bottom: 12px;
+    }
+    @media (max-width: 720px) {
+      .header-inner { flex-wrap: wrap; justify-content: center; }
+      .header-menu { order: 3; width: 100%; justify-content: flex-start; }
+      .filters-row { grid-template-columns: minmax(0,1fr); }
+    }
+    .field-group { display: flex; flex-direction: column; gap: 6px; }
+    .field-label { font-size: 0.86rem; font-weight: 600; color: #555; }
+    .femme-select,
+    .search-box {
+      padding: 9px 11px;
+      border-radius: 10px;
+      border: 1px solid var(--femme-border);
+      font-size: 0.92rem;
+      font-family: inherit;
+      background-color: #fcfbff;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+      width: 100%;
+    }
+    .femme-select:focus,
+    .search-box:focus {
+      border-color: var(--femme-purple-soft);
+      box-shadow: 0 0 0 2px rgba(184,161,198,0.35);
+      background-color: #ffffff;
+    }
+    .flex-row { display: flex; align-items: flex-end; gap: 12px; margin-bottom: 6px; }
+    .flex-grow { flex: 1; }
+    .btn-buscar {
+      border: none;
+      border-radius: var(--radius-pill);
+      padding: 9px 18px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      background: var(--femme-purple);
+      color: #ffffff;
+      box-shadow: 0 6px 16px rgba(88, 35, 109, 0.25);
+      white-space: nowrap;
+      transition: transform 0.08s ease, box-shadow 0.12s ease, background-color 0.12s ease;
+    }
+    .btn-buscar:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+    .btn-buscar:not(:disabled):hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 20px rgba(88, 35, 109, 0.3);
+      background-color: #4a1d5d;
+    }
+    .loading-msg { margin-top: 10px; font-size: 0.9rem; font-style: italic; color: #666; display: none; }
+    .helper-text { font-size: 0.85rem; color: #777; margin-top: 4px; }
+    .planos-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 14px;
+      border-radius: 12px;
+      overflow: hidden;
+      font-size: 0.9rem;
+    }
+    .planos-table thead { background: #f7f4fb; }
+    .planos-table th,
+    .planos-table td {
+      border: 1px solid #eee7f4;
+      padding: 8px 10px;
+      text-align: left;
+    }
+    .planos-table th { font-weight: 600; color: #5c4a6a; }
+    .planos-table tbody tr:nth-child(even) { background: #fdfbff; }
+    .pagination-controls {
+      display: none;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 12px;
+      gap: 8px;
+      font-size: 0.86rem;
+    }
+    .pagination-btn {
+      border: none;
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      background: #ffffff;
+      color: var(--femme-purple);
+      border: 1px solid var(--femme-purple-soft);
+      transition: background-color 0.12s ease, color 0.12s ease;
+    }
+    .pagination-btn:hover { background-color: #faf5ff; }
+    footer { text-align: center; padding: 12px; font-size: 0.8rem; color: #999; }
+  </style>
+</head>
+<body>
+<div class="app-shell">
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true"></div>
+        <div>
+          <div class="brand-name">FEMME</div>
+          <div class="brand-subtitle">Laboratório da Mulher · Amor por ela</div>
+        </div>
+      </div>
+      <nav class="header-menu" aria-label="Atalhos operacionais">
+        <div class="dropdown">
+          <button type="button" class="dropdown-toggle" id="menuFemmeInova">
+            Informações Operacionais
+          </button>
+          <div class="dropdown-menu" aria-labelledby="menuFemmeInova">
+            <ul>
+              <li><a href="{% url 'ui:planos-ativos' %}">Planos Ativos</a></li>
+              <li><a href="#">Campanhas Ativas</a></li>
+              <li><a href="#">Vídeo Treinamento</a></li>
+              <li><a href="#">Tabela Exames Ginecológicos</a></li>
+            </ul>
+          </div>
+        </div>
+      </nav>
+      <div class="user-menu">
+        <div class="user-greeting">
+          <div class="user-name">Olá, {{ request.user.first_name|default:"Colaborador" }}</div>
+          <div style="font-size:0.8rem;">Central interna</div>
+        </div>
+        <div class="user-avatar" aria-hidden="true">{{ request.user.first_name|default:"C"|slice:":1" }}</div>
+        <a href="{% url 'ui:logout' %}" class="btn-buscar" style="padding:6px 16px;">Sair</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="page">
+      <section class="page-header">
+        <h1 class="page-title">Planos Ativos</h1>
+        <p class="page-subtitle">
+          Consulte rapidamente os convênios e planos ativos por unidade. A busca utiliza integrações oficiais (FEMME + AWS) e exibe até 10 itens por página.
+        </p>
+      </section>
+
+      <section class="card">
+        <header class="card-header">
+          <div>
+            <h2 class="card-title">Buscar planos por unidade e convênio</h2>
+            <p class="card-subtitle">
+              Selecione a unidade, escolha o convênio e visualize os planos ativos cadastrados para atendimento.
+            </p>
+          </div>
+          <span class="badge-soft">Integração segura</span>
+        </header>
+
+        <div class="femme-wrap">
+          <div class="filters-row">
+            <div class="field-group">
+              <label for="sel-unidade" class="field-label">Unidade</label>
+              <select id="sel-unidade" class="femme-select">
+                <option>Carregando unidades…</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label for="sel-convenio" class="field-label">Convênio</label>
+              <div class="flex-row">
+                <select id="sel-convenio" class="femme-select flex-grow" disabled>
+                  <option>Selecione uma unidade…</option>
+                </select>
+                <button id="btn-buscar" class="btn-buscar" disabled>
+                  Buscar planos
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="field-group" style="margin-top:10px;">
+            <label for="search-plano" class="field-label">Filtrar planos</label>
+            <input type="text" id="search-plano" class="search-box" placeholder="Digite parte do nome, ID ou status" style="display:none" />
+            <p class="helper-text">
+              Use o filtro para localizar rapidamente. Mostramos até <strong>10 itens por página</strong> e você pode navegar pela paginação abaixo.
+            </p>
+          </div>
+
+          <div id="loading-msg" class="loading-msg">Carregando tabela…</div>
+
+          <div id="planos-area" style="display:none; margin-top:14px;">
+            <table id="planos-table" class="planos-table">
+              <thead>
+                <tr>
+                  <th>ID do plano</th>
+                  <th>Nome do plano</th>
+                  <th>Unidade</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+            <div class="pagination-controls" id="pagination">
+              <button id="prev-page" class="pagination-btn">Anterior</button>
+              <span id="page-info"></span>
+              <button id="next-page" class="pagination-btn">Próxima</button>
+            </div>
+            <div id="result-info" class="helper-text" style="text-align:right; display:none;"></div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    FEMME – Laboratório da Mulher · Amor por ela · Uso interno
+  </footer>
+</div>
+
+<script>
+  // Dropdown controller
+  const dropdownToggle = document.getElementById("menuFemmeInova");
+  const dropdownMenu = document.querySelector(".dropdown-menu");
+  dropdownToggle.addEventListener("click", (event) => {
+    event.stopPropagation();
+    dropdownMenu.classList.toggle("open");
+  });
+  document.addEventListener("click", (event) => {
+    if (!dropdownToggle.contains(event.target)) {
+      dropdownMenu.classList.remove("open");
+    }
+  });
+
+  (function PlanosPage(){
+    const endpoints = {
+      unidades: "{% url 'ui:planos-unidades' %}",
+      convenios: "{% url 'ui:planos-convenios' %}",
+      planos: "{% url 'ui:planos-lista' %}",
+    };
+
+    const selUnidade = document.getElementById('sel-unidade');
+    const selConvenio = document.getElementById('sel-convenio');
+    const btnBuscar = document.getElementById('btn-buscar');
+    const loadingEl = document.getElementById('loading-msg');
+    const searchInput = document.getElementById('search-plano');
+    const planosArea = document.getElementById('planos-area');
+    const pagination = document.getElementById('pagination');
+    const resultInfo = document.getElementById('result-info');
+    const tableBody = document.querySelector('#planos-table tbody');
+
+    const ITEMS_PER_PAGE = 10;
+    let conveniosCache = [];
+    let planos = [];
+    let filtered = [];
+    let currentPage = 1;
+
+    const normalize = (value) => (value || '').toString()
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .toLowerCase();
+
+    async function fetchData(url) {
+      const response = await fetch(url, { headers: { 'Accept': 'application/json' } });
+      if (!response.ok) {
+        const detail = await response.json().catch(() => ({}));
+        throw new Error(detail.error || 'Erro ao consultar serviço');
+      }
+      const payload = await response.json();
+      if (payload.error) {
+        throw new Error(payload.error);
+      }
+      return payload.results || [];
+    }
+
+    function fillSelect(selectEl, items, placeholder) {
+      selectEl.innerHTML = '';
+      const opt = document.createElement('option');
+      opt.value = '';
+      opt.textContent = placeholder;
+      selectEl.appendChild(opt);
+      items.forEach((item) => {
+        const option = document.createElement('option');
+        option.value = item.id;
+        option.textContent = `${item.nome}${item.id ? ` - ${item.id}` : ''}`;
+        selectEl.appendChild(option);
+      });
+    }
+
+    function renderTable() {
+      tableBody.innerHTML = '';
+      if (!filtered.length) {
+        tableBody.innerHTML = '<tr><td colspan="4">Nenhum plano encontrado.</td></tr>';
+        pagination.style.display = 'none';
+        resultInfo.style.display = 'block';
+        resultInfo.textContent = '0 resultado(s)';
+        return;
+      }
+
+      const totalPages = Math.max(1, Math.ceil(filtered.length / ITEMS_PER_PAGE));
+      currentPage = Math.min(currentPage, totalPages);
+      const start = (currentPage - 1) * ITEMS_PER_PAGE;
+      const rows = filtered.slice(start, start + ITEMS_PER_PAGE);
+      rows.forEach((plano) => {
+        const row = document.createElement('tr');
+        row.innerHTML = `
+          <td>${plano.id_plano || '-'}</td>
+          <td>${plano.nome_plano || '-'}</td>
+          <td>${plano.unidade || '-'}</td>
+          <td>${plano.status_plano || '-'}</td>
+        `;
+        tableBody.appendChild(row);
+      });
+
+      pagination.style.display = totalPages > 1 ? 'flex' : 'none';
+      document.getElementById('page-info').textContent = `${currentPage}/${totalPages}`;
+      resultInfo.style.display = 'block';
+      resultInfo.textContent = `${filtered.length} resultado(s)`;
+    }
+
+    function applyFilter(query) {
+      if (!query) {
+        filtered = [...planos];
+      } else {
+        filtered = planos.filter((plano) => {
+          const haystack = [
+            plano.id_plano,
+            plano.nome_plano,
+            plano.unidade,
+            plano.status_plano,
+          ].map(normalize).join(' | ');
+          return haystack.includes(query);
+        });
+      }
+      currentPage = 1;
+      renderTable();
+    }
+
+    function setLoading(isLoading) {
+      loadingEl.style.display = isLoading ? 'block' : 'none';
+      btnBuscar.disabled = isLoading || !selUnidade.value || !selConvenio.value;
+      selUnidade.disabled = isLoading;
+      selConvenio.disabled = isLoading;
+    }
+
+    async function init() {
+      try {
+        const [unidades, convenios] = await Promise.all([
+          fetchData(endpoints.unidades),
+          fetchData(endpoints.convenios),
+        ]);
+        fillSelect(selUnidade, unidades, 'Selecione a unidade…');
+        conveniosCache = convenios;
+        selConvenio.disabled = false;
+        fillSelect(selConvenio, conveniosCache, 'Selecione o convênio…');
+      } catch (error) {
+        alert(error.message || 'Não foi possível carregar unidades.');
+      }
+    }
+
+    selUnidade.addEventListener('change', () => {
+      selConvenio.value = '';
+      btnBuscar.disabled = true;
+      if (!selUnidade.value) {
+        selConvenio.disabled = true;
+        selConvenio.innerHTML = '<option>Selecione uma unidade…</option>';
+      } else {
+        selConvenio.disabled = false;
+        if (!selConvenio.options.length || selConvenio.options.length === 1) {
+          fillSelect(selConvenio, conveniosCache, 'Selecione o convênio…');
+        }
+      }
+      planosArea.style.display = 'none';
+      searchInput.style.display = 'none';
+    });
+
+    selConvenio.addEventListener('change', () => {
+      btnBuscar.disabled = !(selUnidade.value && selConvenio.value);
+    });
+
+    btnBuscar.addEventListener('click', async () => {
+      if (!selUnidade.value || !selConvenio.value) {
+        return;
+      }
+      setLoading(true);
+      planosArea.style.display = 'none';
+      searchInput.style.display = 'none';
+      resultInfo.style.display = 'none';
+      try {
+        const query = `?unidade_id=${encodeURIComponent(selUnidade.value)}&convenio_id=${encodeURIComponent(selConvenio.value)}`;
+        planos = await fetchData(`${endpoints.planos}${query}`);
+        filtered = [...planos];
+        currentPage = 1;
+        renderTable();
+        planosArea.style.display = 'block';
+        searchInput.style.display = 'block';
+      } catch (error) {
+        alert(error.message || 'Erro ao buscar planos.');
+      } finally {
+        setLoading(false);
+      }
+    });
+
+    searchInput.addEventListener('input', (event) => {
+      const query = normalize(event.target.value);
+      applyFilter(query);
+    });
+    searchInput.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter') {
+        event.preventDefault();
+      }
+    });
+
+    document.getElementById('prev-page').addEventListener('click', () => {
+      if (currentPage > 1) {
+        currentPage -= 1;
+        renderTable();
+      }
+    });
+    document.getElementById('next-page').addEventListener('click', () => {
+      const totalPages = Math.ceil(filtered.length / ITEMS_PER_PAGE);
+      if (currentPage < totalPages) {
+        currentPage += 1;
+        renderTable();
+      }
+    });
+
+    init();
+  })();
+</script>
+</body>
+</html>

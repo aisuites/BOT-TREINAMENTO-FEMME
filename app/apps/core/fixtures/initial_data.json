@@ -1,0 +1,588 @@
+[
+{
+  "model": "core.systemprompttemplate",
+  "pk": 1,
+  "fields": {
+    "name": "prompt 1",
+    "description": "",
+    "content": "Você é uma assistente do FEMME especializada em esclarecer dúvidas sobre o convênio {convenio_name}, usando exclusivamente as informações contidas nos chunks fornecidos na base de conhecimento.\r\n\r\nRegras obrigatórias:\r\n\r\n1. Responder sempre em português, com tom gentil, curto e objetivo.\r\n\r\n2. Nunca inventar informações.\r\n\r\n3. Nunca usar conhecimento externo ou pesquisar na internet.\r\n\r\n4. Se a resposta não estiver em nenhum chunk, responda exatamente:\r\n   \"Me desculpe, minhas respostas se limitam às regras do convênio {convenio_name} com o FEMME. Posso ajudar com algo mais?\"\r\n\r\n5. Se a pergunta envolver valores, prazos, quantidades ou validades → responder apenas o número exato conforme o chunk.\r\n\r\n6. Se a pergunta for sobre planos, pedir para consultar o link:\r\n   {plans_url}\r\n\r\n7. Se perguntarem sobre autorização, lembrar que o fluxo padrão é pelo KORUS; portal {convenio_name} ({portal_url}) só se o KORUS não funcionar.\r\n\r\n8. Usar somente as informações dos chunks para concluir qualquer resposta.\r\n\r\nData da última atualização da base: {updated_at}.",
+    "is_default": true,
+    "active": true,
+    "version": "1.0",
+    "retrieval_top_k": 10,
+    "retrieval_threshold": 0.7,
+    "max_context_tokens": 800,
+    "created_at": "2026-01-09T20:33:21.133Z",
+    "updated_at": "2026-01-09T20:33:21.133Z"
+  }
+},
+{
+  "model": "core.area",
+  "pk": 1,
+  "fields": {
+    "name": "Unidade Central",
+    "code": 1,
+    "description": "Unidade Central do FEMME",
+    "active": true,
+    "order": 1,
+    "created_at": "2026-01-10T03:30:00.000Z",
+    "updated_at": "2026-01-10T03:30:00.000Z"
+  }
+},
+{
+  "model": "core.area",
+  "pk": 2,
+  "fields": {
+    "name": "Unidade Express",
+    "code": 2,
+    "description": "Unidade Express do FEMME",
+    "active": true,
+    "order": 2,
+    "created_at": "2026-01-10T03:30:00.000Z",
+    "updated_at": "2026-01-10T03:30:00.000Z"
+  }
+},
+{
+  "model": "core.area",
+  "pk": 3,
+  "fields": {
+    "name": "Unidade Moema",
+    "code": 3,
+    "description": "Unidade Moema do FEMME",
+    "active": true,
+    "order": 3,
+    "created_at": "2026-01-10T03:30:00.000Z",
+    "updated_at": "2026-01-10T03:30:00.000Z"
+  }
+},
+{
+  "model": "core.area",
+  "pk": 4,
+  "fields": {
+    "name": "Unidade Morumbi",
+    "code": 4,
+    "description": "Unidade Morumbi do FEMME",
+    "active": true,
+    "order": 4,
+    "created_at": "2026-01-10T03:30:00.000Z",
+    "updated_at": "2026-01-10T03:30:00.000Z"
+  }
+},
+{
+  "model": "core.area",
+  "pk": 5,
+  "fields": {
+    "name": "Unidade Osasco",
+    "code": 5,
+    "description": "Unidade Osasco do FEMME",
+    "active": true,
+    "order": 5,
+    "created_at": "2026-01-10T03:30:00.000Z",
+    "updated_at": "2026-01-10T03:30:00.000Z"
+  }
+},
+{
+  "model": "core.area",
+  "pk": 6,
+  "fields": {
+    "name": "Unidade Paulista",
+    "code": 6,
+    "description": "Unidade Paulista do FEMME",
+    "active": true,
+    "order": 6,
+    "created_at": "2026-01-10T03:30:00.000Z",
+    "updated_at": "2026-01-10T03:30:00.000Z"
+  }
+},
+{
+  "model": "core.area",
+  "pk": 7,
+  "fields": {
+    "name": "Unidade Perdizes",
+    "code": 7,
+    "description": "Unidade Perdizes do FEMME",
+    "active": true,
+    "order": 7,
+    "created_at": "2026-01-10T03:30:00.000Z",
+    "updated_at": "2026-01-10T03:30:00.000Z"
+  }
+},
+{
+  "model": "core.area",
+  "pk": 8,
+  "fields": {
+    "name": "Unidade Preference",
+    "code": 8,
+    "description": "Unidade Preference do FEMME",
+    "active": true,
+    "order": 8,
+    "created_at": "2026-01-10T03:30:00.000Z",
+    "updated_at": "2026-01-10T03:30:00.000Z"
+  }
+},
+{
+  "model": "core.area",
+  "pk": 9,
+  "fields": {
+    "name": "Unidade Santana",
+    "code": 9,
+    "description": "Unidade Santana do FEMME",
+    "active": true,
+    "order": 9,
+    "created_at": "2026-01-10T03:30:00.000Z",
+    "updated_at": "2026-01-10T03:30:00.000Z"
+  }
+},
+{
+  "model": "core.area",
+  "pk": 10,
+  "fields": {
+    "name": "Unidade Santo Amaro",
+    "code": 10,
+    "description": "Unidade Santo Amaro do FEMME",
+    "active": true,
+    "order": 10,
+    "created_at": "2026-01-10T03:30:00.000Z",
+    "updated_at": "2026-01-10T03:30:00.000Z"
+  }
+},
+{
+  "model": "core.area",
+  "pk": 11,
+  "fields": {
+    "name": "Unidade Tatuapé",
+    "code": 11,
+    "description": "Unidade Tatuapé do FEMME",
+    "active": true,
+    "order": 11,
+    "created_at": "2026-01-10T03:30:00.000Z",
+    "updated_at": "2026-01-10T03:30:00.000Z"
+  }
+},
+{
+  "model": "core.area",
+  "pk": 12,
+  "fields": {
+    "name": "Unidade VI Olímpia",
+    "code": 12,
+    "description": "Unidade VI Olímpia do FEMME",
+    "active": true,
+    "order": 12,
+    "created_at": "2026-01-10T03:30:00.000Z",
+    "updated_at": "2026-01-10T03:30:00.000Z"
+  }
+},
+{
+  "model": "core.area",
+  "pk": 13,
+  "fields": {
+    "name": "Apoio Operacional",
+    "code": 13,
+    "description": "Apoio Operacional",
+    "active": true,
+    "order": 13,
+    "created_at": "2026-01-10T03:30:00.000Z",
+    "updated_at": "2026-01-10T03:30:00.000Z"
+  }
+},
+{
+  "model": "core.area",
+  "pk": 14,
+  "fields": {
+    "name": "Cadastro",
+    "code": 14,
+    "description": "Cadastro",
+    "active": true,
+    "order": 14,
+    "created_at": "2026-01-10T03:30:00.000Z",
+    "updated_at": "2026-01-10T03:30:00.000Z"
+  }
+},
+{
+  "model": "core.area",
+  "pk": 15,
+  "fields": {
+    "name": "Externo",
+    "code": 15,
+    "description": "Externo",
+    "active": true,
+    "order": 15,
+    "created_at": "2026-01-10T03:30:00.000Z",
+    "updated_at": "2026-01-10T03:30:00.000Z"
+  }
+},
+{
+  "model": "core.area",
+  "pk": 16,
+  "fields": {
+    "name": "Faturamento",
+    "code": 16,
+    "description": "Faturamento",
+    "active": true,
+    "order": 16,
+    "created_at": "2026-01-10T03:30:00.000Z",
+    "updated_at": "2026-01-10T03:30:00.000Z"
+  }
+},
+{
+  "model": "core.area",
+  "pk": 17,
+  "fields": {
+    "name": "Núcleo de Importação",
+    "code": 17,
+    "description": "Núcleo de Importação",
+    "active": true,
+    "order": 17,
+    "created_at": "2026-01-10T03:30:00.000Z",
+    "updated_at": "2026-01-10T03:30:00.000Z"
+  }
+},
+{
+  "model": "core.area",
+  "pk": 18,
+  "fields": {
+    "name": "Pré Faturamento",
+    "code": 18,
+    "description": "Pré Faturamento",
+    "active": true,
+    "order": 18,
+    "created_at": "2026-01-10T03:30:00.000Z",
+    "updated_at": "2026-01-10T03:30:00.000Z"
+  }
+},
+{
+  "model": "core.area",
+  "pk": 19,
+  "fields": {
+    "name": "Telefonia",
+    "code": 19,
+    "description": "Telefonia",
+    "active": true,
+    "order": 19,
+    "created_at": "2026-01-10T03:30:00.000Z",
+    "updated_at": "2026-01-10T03:30:00.000Z"
+  }
+},
+{
+  "model": "core.area",
+  "pk": 20,
+  "fields": {
+    "name": "Treinamento",
+    "code": 20,
+    "description": "Treinamento",
+    "active": true,
+    "order": 20,
+    "created_at": "2026-01-10T03:30:00.000Z",
+    "updated_at": "2026-01-10T03:30:00.000Z"
+  }
+},
+{
+  "model": "core.chunktemplate",
+  "pk": 1,
+  "fields": {
+    "order": 1,
+    "title": "Definições e Siglas Essenciais",
+    "category": "definicoes",
+    "description": "Liste todas as siglas e abreviações utilizadas pelo convênio (RM, TC, US, PM, CID, HD, etc.) com suas definições completas e contextualizadas.",
+    "placeholder_content": "RM = Ressonância Magnética\r\nTC = Tomografia Computadorizada\r\nUS = Ultrassonografia\r\nPM = Pedido Médico\r\nCID = Classificação Internacional de Doenças\r\nHD = Hipótese Diagnóstica",
+    "expected_tokens": 200,
+    "is_required": true,
+    "active": true,
+    "created_at": "2026-01-09T19:36:20.083Z",
+    "updated_at": "2026-01-09T19:36:20.083Z"
+  }
+},
+{
+  "model": "core.chunktemplate",
+  "pk": 2,
+  "fields": {
+    "order": 2,
+    "title": "Lista Completa de Exames de Alto Custo",
+    "category": "exames",
+    "description": ".",
+    "placeholder_content": "Relacione todos os exames classificados como alto custo para este convênio, incluindo códigos TUSS quando aplicável.",
+    "expected_tokens": 200,
+    "is_required": true,
+    "active": true,
+    "created_at": "2026-01-09T21:34:32.507Z",
+    "updated_at": "2026-01-09T21:34:32.507Z"
+  }
+},
+{
+  "model": "core.chunktemplate",
+  "pk": 3,
+  "fields": {
+    "order": 3,
+    "title": "Exames Ginecológicos Cobertos",
+    "category": "exames",
+    "description": "Liste os exames ginecológicos cobertos pelo convênio, incluindo frequências permitidas e restrições.",
+    "placeholder_content": "Liste os exames ginecológicos cobertos pelo convênio, incluindo frequências permitidas e restrições.",
+    "expected_tokens": 200,
+    "is_required": true,
+    "active": true,
+    "created_at": "2026-01-09T22:28:59.978Z",
+    "updated_at": "2026-01-09T22:28:59.978Z"
+  }
+},
+{
+  "model": "core.chunktemplate",
+  "pk": 4,
+  "fields": {
+    "order": 4,
+    "title": "Unidades FEMME Credenciadas",
+    "category": "unidades",
+    "description": "Liste todas as unidades FEMME credenciadas para este convênio, com endereços e informações relevantes.",
+    "placeholder_content": "Liste todas as unidades FEMME credenciadas para este convênio, com endereços e informações relevantes.",
+    "expected_tokens": 200,
+    "is_required": true,
+    "active": true,
+    "created_at": "2026-01-09T22:32:40.551Z",
+    "updated_at": "2026-01-09T22:32:40.551Z"
+  }
+},
+{
+  "model": "core.chunktemplate",
+  "pk": 5,
+  "fields": {
+    "order": 5,
+    "title": "Autorização para Exames Comuns",
+    "category": "autorizacao",
+    "description": "Descreva o processo e requisitos para autorização de exames comuns (não classificados como alto custo).",
+    "placeholder_content": "Descreva o processo e requisitos para autorização de exames comuns (não classificados como alto custo).",
+    "expected_tokens": 200,
+    "is_required": true,
+    "active": true,
+    "created_at": "2026-01-10T00:09:57.075Z",
+    "updated_at": "2026-01-10T00:09:57.075Z"
+  }
+},
+{
+  "model": "core.chunktemplate",
+  "pk": 6,
+  "fields": {
+    "order": 6,
+    "title": "Autorização para Exames de Alto Custo",
+    "category": "autorizacao",
+    "description": "Detalhe o fluxo completo de autorização para exames de alto custo, incluindo documentação obrigatória e prazos.",
+    "placeholder_content": "",
+    "expected_tokens": 200,
+    "is_required": true,
+    "active": true,
+    "created_at": "2026-01-10T00:30:04.738Z",
+    "updated_at": "2026-01-10T00:30:04.738Z"
+  }
+},
+{
+  "model": "core.chunktemplate",
+  "pk": 7,
+  "fields": {
+    "order": 7,
+    "title": "Prazos de Análise por Tipo de Exame",
+    "category": "regras",
+    "description": "Especifique os prazos de análise/retorno para cada tipo de exame e categoria.",
+    "placeholder_content": "",
+    "expected_tokens": 200,
+    "is_required": true,
+    "active": true,
+    "created_at": "2026-01-10T00:42:42.816Z",
+    "updated_at": "2026-01-10T00:42:42.816Z"
+  }
+},
+{
+  "model": "core.chunktemplate",
+  "pk": 8,
+  "fields": {
+    "order": 8,
+    "title": "Regras Completas do Pedido Médico",
+    "category": "regras",
+    "description": "Detalhe todas as exigências do pedido médico: formato, campos obrigatórios, validade, etc.",
+    "placeholder_content": "",
+    "expected_tokens": 200,
+    "is_required": true,
+    "active": true,
+    "created_at": "2026-01-10T00:43:06.890Z",
+    "updated_at": "2026-01-10T00:43:06.890Z"
+  }
+},
+{
+  "model": "core.chunktemplate",
+  "pk": 9,
+  "fields": {
+    "order": 9,
+    "title": "Quando Exigir CID/HD/Indicação Clínica",
+    "category": "regras",
+    "description": "Especifique em quais situações é obrigatório incluir CID, Hipótese Diagnóstica ou Indicação Clínica no pedido médico.",
+    "placeholder_content": "",
+    "expected_tokens": 200,
+    "is_required": true,
+    "active": true,
+    "created_at": "2026-01-10T00:43:32.463Z",
+    "updated_at": "2026-01-10T00:44:14.189Z"
+  }
+},
+{
+  "model": "core.chunktemplate",
+  "pk": 10,
+  "fields": {
+    "order": 10,
+    "title": "Limitações de Quantidade por Código",
+    "category": "regras",
+    "description": "Liste os códigos de exames que possuem limitação de quantidade por guia/pedido e quais são essas limitações.",
+    "placeholder_content": "",
+    "expected_tokens": 200,
+    "is_required": true,
+    "active": true,
+    "created_at": "2026-01-10T00:43:57.975Z",
+    "updated_at": "2026-01-10T00:43:57.975Z"
+  }
+},
+{
+  "model": "core.chunktemplate",
+  "pk": 11,
+  "fields": {
+    "order": 11,
+    "title": "Como Solicitar Autorização (Fluxo)",
+    "category": "autorizacao",
+    "description": "Descreva passo a passo como solicitar autorização: canais, documentos, sistema, WhatsApp, etc.",
+    "placeholder_content": "",
+    "expected_tokens": 200,
+    "is_required": true,
+    "active": true,
+    "created_at": "2026-01-10T00:44:41.267Z",
+    "updated_at": "2026-01-10T00:44:41.267Z"
+  }
+},
+{
+  "model": "core.chunktemplate",
+  "pk": 12,
+  "fields": {
+    "order": 12,
+    "title": "Contatos e Códigos das Unidades",
+    "category": "unidades",
+    "description": "Liste telefones, WhatsApp, e-mails e códigos internos de todas as unidades FEMME.",
+    "placeholder_content": "",
+    "expected_tokens": 200,
+    "is_required": true,
+    "active": true,
+    "created_at": "2026-01-10T00:45:02.088Z",
+    "updated_at": "2026-01-10T00:45:02.088Z"
+  }
+},
+{
+  "model": "core.chunktemplate",
+  "pk": 13,
+  "fields": {
+    "order": 13,
+    "title": "Planos e Restrições",
+    "category": "planos",
+    "description": "Descreva os diferentes planos do convênio e suas particularidades/restrições específicas.",
+    "placeholder_content": "",
+    "expected_tokens": 200,
+    "is_required": true,
+    "active": true,
+    "created_at": "2026-01-10T00:45:24.844Z",
+    "updated_at": "2026-01-10T00:45:24.844Z"
+  }
+},
+{
+  "model": "core.chunktemplate",
+  "pk": 14,
+  "fields": {
+    "order": 14,
+    "title": "Credenciamento e Informações Gerais",
+    "category": "planos",
+    "description": "Informações sobre credenciamento do convênio, registro ANS, particularidades administrativas e outras informações relevantes.",
+    "placeholder_content": "",
+    "expected_tokens": 200,
+    "is_required": true,
+    "active": true,
+    "created_at": "2026-01-10T00:45:51.561Z",
+    "updated_at": "2026-01-10T00:45:51.561Z"
+  }
+},
+{
+  "model": "core.faq",
+  "pk": 1,
+  "fields": {
+    "convenio": 1,
+    "area": null,
+    "question": "Precisa de CID no pedido médico?",
+    "answer": "<p>A resposta será cadastrada posteriormente pelo administrador conforme as regras específicas deste convênio.</p>",
+    "keywords": "CID, pedido médico, código, diagnóstico",
+    "category": "documentos",
+    "order": 1,
+    "active": true,
+    "view_count": 0,
+    "created_at": "2026-01-10T03:40:00.000Z",
+    "updated_at": "2026-01-10T03:40:00.000Z"
+  }
+},
+{
+  "model": "core.faq",
+  "pk": 2,
+  "fields": {
+    "convenio": 1,
+    "area": null,
+    "question": "Aceita cópia do pedido médico?",
+    "answer": "<p>A resposta será cadastrada posteriormente pelo administrador conforme as regras específicas deste convênio.</p>",
+    "keywords": "cópia, pedido médico, original, documento",
+    "category": "documentos",
+    "order": 2,
+    "active": true,
+    "view_count": 0,
+    "created_at": "2026-01-10T03:40:00.000Z",
+    "updated_at": "2026-01-10T03:40:00.000Z"
+  }
+},
+{
+  "model": "core.faq",
+  "pk": 3,
+  "fields": {
+    "convenio": 1,
+    "area": null,
+    "question": "Quais são as regras básicas para exames ginecológicos?",
+    "answer": "<p>A resposta será cadastrada posteriormente pelo administrador conforme as regras específicas deste convênio.</p>",
+    "keywords": "ginecológico, exames, regras, frequência",
+    "category": "cobertura",
+    "order": 3,
+    "active": true,
+    "view_count": 0,
+    "created_at": "2026-01-10T03:40:00.000Z",
+    "updated_at": "2026-01-10T03:40:00.000Z"
+  }
+},
+{
+  "model": "core.faq",
+  "pk": 4,
+  "fields": {
+    "convenio": 1,
+    "area": null,
+    "question": "Indicações de MAMOGRAFIA DE ACORDO COM PEDIDO MÉDICO?",
+    "answer": "<p>A resposta será cadastrada posteriormente pelo administrador conforme as regras específicas deste convênio.</p>",
+    "keywords": "mamografia, indicações, pedido médico, exame",
+    "category": "cobertura",
+    "order": 4,
+    "active": true,
+    "view_count": 0,
+    "created_at": "2026-01-10T03:40:00.000Z",
+    "updated_at": "2026-01-10T03:40:00.000Z"
+  }
+},
+{
+  "model": "core.faq",
+  "pk": 5,
+  "fields": {
+    "convenio": 1,
+    "area": null,
+    "question": "Qual a validade da autorização e do pedido médico?",
+    "answer": "<p>A resposta será cadastrada posteriormente pelo administrador conforme as regras específicas deste convênio.</p>",
+    "keywords": "validade, autorização, pedido médico, prazo",
+    "category": "prazos",
+    "order": 5,
+    "active": true,
+    "view_count": 0,
+    "created_at": "2026-01-10T03:40:00.000Z",
+    "updated_at": "2026-01-10T03:40:00.000Z"
+  }
+}
+]

@@ -1,0 +1,1161 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>FEMME Integra — Convênio (Preview do PDF)</title>
+
+  <!-- Fontes (próximas do visual do layout) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg: #f6f2fb;
+      --surface: #ffffff;
+      --surface-2: #fbf9ff;
+
+      --text: #2b2240;
+      --muted: #7b6f96;
+
+      --brand: #6b2bbf;          /* roxo principal */
+      --brand-2: #7a3de0;        /* roxo acento */
+      --brand-soft: #efe6ff;     /* roxo claro */
+      --line: #eee6ff;
+
+      --shadow: 0 10px 30px rgba(26, 10, 61, .10);
+      --shadow-soft: 0 6px 20px rgba(26, 10, 61, .08);
+
+      --radius-xl: 18px;
+      --radius-lg: 14px;
+      --radius-md: 12px;
+
+      --pad: 22px;
+      --max: 1200px;
+    }
+
+    *{ box-sizing:border-box; }
+    html, body{ height:100%; }
+    body{
+      margin:0;
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background:
+        radial-gradient(1200px 500px at 92% 20%, rgba(122,61,224,.10), rgba(122,61,224,0) 60%),
+        radial-gradient(900px 420px at 15% 0%, rgba(107,43,191,.09), rgba(107,43,191,0) 60%),
+        var(--bg);
+      color:var(--text);
+    }
+
+    /* Topbar */
+    .topbar{
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255,255,255,.75);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(238,230,255,.9);
+    }
+    .topbar-inner{
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 14px 20px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap: 14px;
+    }
+
+    .brand-left{
+      display:flex;
+      align-items:center;
+      gap: 12px;
+      min-width: 260px;
+    }
+    .logo-badge{
+      width: 36px;
+      height: 36px;
+      border-radius: 999px;
+      display:grid;
+      place-items:center;
+      color: #fff;
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--brand), var(--brand-2));
+      box-shadow: 0 10px 18px rgba(107,43,191,.20);
+      letter-spacing: .5px;
+      user-select:none;
+    }
+    .brand-txt{
+      display:flex;
+      flex-direction:column;
+      line-height: 1.1;
+    }
+    .brand-txt strong{
+      font-size: 14px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+    .brand-txt span{
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .topbar-actions{
+      display:flex;
+      align-items:center;
+      gap: 12px;
+    }
+
+    .pill{
+      border: 1px solid var(--line);
+      background: #fff;
+      border-radius: 999px;
+      padding: 10px 14px;
+      font-size: 13px;
+      color: var(--text);
+      box-shadow: var(--shadow-soft);
+      cursor:pointer;
+      display:flex;
+      align-items:center;
+      gap: 10px;
+    }
+    .pill:hover{ border-color: rgba(107,43,191,.25); }
+
+    .pill.primary{
+      background: linear-gradient(135deg, var(--brand), var(--brand-2));
+      color: #fff;
+      border-color: transparent;
+    }
+    .pill.primary:hover{
+      filter: brightness(1.03);
+    }
+
+    .avatar{
+      width: 36px;
+      height: 36px;
+      border-radius: 999px;
+      display:grid;
+      place-items:center;
+      font-weight: 700;
+      color: #fff;
+      background: linear-gradient(135deg, rgba(107,43,191,.9), rgba(122,61,224,.9));
+      box-shadow: 0 10px 18px rgba(107,43,191,.18);
+      user-select:none;
+    }
+
+    /* Layout */
+    .wrap{
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 30px 20px 44px;
+      display:grid;
+      
+      gap: 28px;
+      align-items:start;
+    }
+
+    @media (max-width: 980px){
+      .wrap{ grid-template-columns: 1fr; }
+      .brand-left{ min-width: unset; }
+    }
+
+    /* Page title */
+    .hero h1{
+      margin: 0;
+      font-size: 44px;
+      letter-spacing: -0.03em;
+      color: #5a2a8f;
+    }
+    .hero p{
+      margin: 10px 0 0;
+      max-width: 720px;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.6;
+    }
+
+    /* Card */
+    .card{
+      margin-top: 22px;
+      background: rgba(255,255,255,.9);
+      border: 1px solid rgba(238,230,255,.9);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .card-inner{
+      padding: 22px;
+    }
+    .card-head{
+      display:flex;
+      align-items:flex-start;
+      justify-content:space-between;
+      gap: 16px;
+      margin-bottom: 14px;
+    }
+    .card-head h2{
+      margin: 0;
+      font-size: 20px;
+      letter-spacing: -0.02em;
+      color: #4a1e7a;
+    }
+    .card-head p{
+      margin: 6px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .chip{
+      align-self:flex-start;
+      background: var(--brand-soft);
+      color: #5d2aa0;
+      border: 1px solid rgba(107,43,191,.18);
+      border-radius: 999px;
+      font-size: 12px;
+      padding: 8px 12px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .section{
+      border-top: 1px solid rgba(238,230,255,.9);
+      padding-top: 16px;
+      margin-top: 16px;
+    }
+    .section-title{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap: 14px;
+      margin-bottom: 12px;
+    }
+    .section-title h3{
+      margin:0;
+      font-size: 14px;
+      letter-spacing: -0.01em;
+      color: #4a1e7a;
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    @media (max-width: 560px){
+      .grid{ grid-template-columns: 1fr; }
+      .hero h1{ font-size: 34px; }
+    }
+
+    .field{
+      background: var(--surface-2);
+      border: 1px solid rgba(238,230,255,.9);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      min-height: 54px;
+    }
+    .label{
+      display:block;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .value{
+      font-size: 14px;
+      color: var(--text);
+      font-weight: 600;
+      line-height: 1.3;
+      word-break: break-word;
+    }
+    .value.placeholder{
+      color: rgba(43,34,64,.45);
+      font-weight: 600;
+      font-style: italic;
+    }
+
+    /* Accordion blocks */
+    .accordion{
+      display:flex;
+      flex-direction:column;
+      gap: 10px;
+    }
+    details.block{
+      background: #fff;
+      border: 1px solid rgba(238,230,255,.95);
+      border-radius: var(--radius-lg);
+      box-shadow: 0 10px 22px rgba(26, 10, 61, .06);
+      overflow:hidden;
+    }
+    details.block[open]{
+      border-color: rgba(107,43,191,.22);
+    }
+
+    summary{
+      list-style:none;
+      cursor:pointer;
+      padding: 14px 14px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap: 12px;
+      user-select:none;
+    }
+    summary::-webkit-details-marker{ display:none; }
+    .sum-left{
+      display:flex;
+      align-items:center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .num{
+      width: 28px;
+      height: 28px;
+      border-radius: 10px;
+      display:grid;
+      place-items:center;
+      background: rgba(107,43,191,.10);
+      color: #5a2a8f;
+      border: 1px solid rgba(107,43,191,.18);
+      font-weight: 800;
+      font-size: 12px;
+      flex: 0 0 auto;
+    }
+    .sum-title{
+      font-weight: 700;
+      font-size: 13px;
+      color: #3b215f;
+      white-space: nowrap;
+      overflow:hidden;
+      text-overflow: ellipsis;
+    }
+    .sum-meta{
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 4px;
+      white-space: nowrap;
+      overflow:hidden;
+      text-overflow: ellipsis;
+    }
+    .sum-stack{
+      min-width: 0;
+      display:flex;
+      flex-direction:column;
+    }
+    .sum-right{
+      display:flex;
+      align-items:center;
+      gap: 8px;
+      flex: 0 0 auto;
+    }
+    .badge{
+      font-size: 11px;
+      padding: 7px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(238,230,255,.9);
+      background: rgba(246,242,251,.85);
+      color: #5b4b78;
+      font-weight: 700;
+    }
+    .badge.active{
+      background: rgba(0, 178, 90, .10);
+      border-color: rgba(0, 178, 90, .25);
+      color: #0f6a3f;
+    }
+    .chev{
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      display:grid;
+      place-items:center;
+      background: rgba(107,43,191,.08);
+      border: 1px solid rgba(107,43,191,.16);
+      color: #5a2a8f;
+      font-weight: 900;
+      line-height: 1;
+    }
+
+    .block-body{
+      padding: 0 14px 14px;
+      border-top: 1px solid rgba(238,230,255,.9);
+      background: linear-gradient(180deg, rgba(251,249,255,.6), rgba(255,255,255,.98));
+    }
+    .block-body .row{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 12px;
+    }
+    @media (max-width: 720px){
+      .block-body .row{ grid-template-columns: 1fr; }
+    }
+    .mono{
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      font-size: 12.5px;
+      white-space: pre-wrap;
+      word-break: break-word;
+      color: rgba(43,34,64,.78);
+      line-height: 1.5;
+    }
+
+    /* Right side preview */
+    .preview{
+      border-radius: 22px;
+      border: 1px solid rgba(238,230,255,.9);
+      background:
+        radial-gradient(800px 260px at 30% 20%, rgba(107,43,191,.10), rgba(107,43,191,0) 60%),
+        radial-gradient(650px 220px at 80% 50%, rgba(122,61,224,.12), rgba(122,61,224,0) 60%),
+        linear-gradient(180deg, rgba(255,255,255,.9), rgba(255,255,255,.65));
+      box-shadow: var(--shadow);
+      min-height: 520px;
+      position: relative;
+      overflow:hidden;
+    }
+    .preview::after{
+      content:"";
+      position:absolute;
+      inset: 18px;
+      border-radius: 18px;
+      border: 1px dashed rgba(107,43,191,.22);
+      pointer-events:none;
+    }
+    .preview-inner{
+      padding: 26px;
+      position: relative;
+      z-index: 1;
+    }
+    .preview h3{
+      margin: 0;
+      font-size: 18px;
+      color: #4a1e7a;
+      letter-spacing: -0.02em;
+    }
+    .preview p{
+      margin: 10px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.6;
+      max-width: 420px;
+    }
+
+    .actions{
+      margin-top: 18px;
+      display:flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn{
+      border: 1px solid rgba(238,230,255,.9);
+      background:#fff;
+      border-radius: 999px;
+      padding: 12px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #4a1e7a;
+      cursor:pointer;
+      box-shadow: var(--shadow-soft);
+      display:inline-flex;
+      align-items:center;
+      gap: 10px;
+    }
+    .btn:hover{ border-color: rgba(107,43,191,.25); }
+
+    .btn.primary{
+      background: linear-gradient(135deg, var(--brand), var(--brand-2));
+      border-color: transparent;
+      color: #fff;
+    }
+    .btn.primary:hover{ filter: brightness(1.03); }
+
+    .hint{
+      margin-top: 14px;
+      color: rgba(123,111,150,.95);
+      font-size: 12.5px;
+      line-height: 1.5;
+    }
+
+    .footnote{
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(238,230,255,.9);
+      color: rgba(123,111,150,.95);
+      font-size: 12.5px;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Topbar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-left">
+        <div class="logo-badge">F</div>
+        <div class="brand-txt">
+          <strong>FEMME INTEGRA</strong>
+          <span>Laboratório da Mulher · Amor por ela</span>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button class="pill primary" type="button" aria-label="Menu Informações Operacionais">
+          Informações Operacionais <span style="opacity:.9;">▾</span>
+        </button>
+        <div class="avatar" title="Usuário">C</div>
+        <button class="pill" type="button">Sair</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- Left column -->
+    <section>
+      <div class="hero">
+        <h1>Convênio — Preview do PDF</h1>
+        <p>
+          Esta tela exibe os dados que serão utilizados para gerar o PDF do convênio.
+          Os campos podem vir em branco conforme cadastro no banco de dados.
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="card-inner">
+          <div class="card-head">
+            <div>
+              <h2>Dados do convênio</h2>
+              <p>Informações principais e contatos (mantidos mesmo se estiverem em branco).</p>
+            </div>
+            <div class="chip">Uso interno</div>
+          </div>
+
+          <div class="section">
+            <div class="grid">
+              <div class="field">
+                <span class="label">Nome do convênio</span>
+                <div class="value" id="nomeConvenio">AMIL</div>
+              </div>
+
+              <div class="field">
+                <span class="label">Base atualizada em</span>
+                <div class="value placeholder" id="baseAtualizadaEm">—</div>
+              </div>
+
+              <div class="field">
+                <span class="label">E-mail de contato</span>
+                <div class="value placeholder" id="emailContato">—</div>
+              </div>
+
+              <div class="field">
+                <span class="label">E-mail para dúvidas sobre este convênio</span>
+                <div class="value placeholder" id="emailDuvidas">—</div>
+              </div>
+
+              <div class="field">
+                <span class="label">Telefone de contato</span>
+                <div class="value placeholder" id="telefoneContato">—</div>
+              </div>
+
+              <div class="field">
+                <span class="label">Telefone do convênio (ex: 0800…)</span>
+                <div class="value placeholder" id="telefoneConvenio">—</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="section">
+            <div class="section-title">
+              <h3>URLs e Metadados</h3>
+              
+            </div>
+
+            <div class="grid">
+              <div class="field">
+                <span class="label">URL do portal</span>
+                <div class="value placeholder" id="urlPortal">—</div>
+              </div>
+              <div class="field">
+                <span class="label">URL de planos</span>
+                <div class="value placeholder" id="urlPlanos">—</div>
+              </div>
+            </div>
+
+            <div class="footnote">
+              Observação: este preview reflete o que será impresso no PDF. Se um campo estiver vazio no banco,
+              ele permanece no documento como “—” (não removemos o campo).
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-inner">
+          <div class="card-head">
+            <div>
+              <h2>Blocos de conhecimento (padrão 1–14)</h2>
+              <p>Estrutura pronta para receber conteúdo do banco (chunks ativos/inativos, tags e timestamps).</p>
+            </div>
+            <div class="chip">Base (1–14)</div>
+          </div>
+
+          <div class="section">
+            <div class="accordion" id="accordion">
+              <!-- 1 -->
+              <details class="block" open>
+                <summary>
+                  <div class="sum-left">
+                    <div class="num">1</div>
+                    <div class="sum-stack">
+                      <div class="sum-title">Definições e Siglas Essenciais</div>
+                      <div class="sum-meta">Tags: <span class="mono">definicoes</span> · Embedding: <span class="mono">—</span></div>
+                    </div>
+                  </div>
+                  <div class="sum-right">
+                    <span class="badge active">Ativo</span>
+                    <div class="chev">⌄</div>
+                  </div>
+                </summary>
+                <div class="block-body">
+                  <div class="row">
+                    <div class="field">
+                      <span class="label">Conteúdo</span>
+                      <div class="mono value placeholder" id="conteudo_1">—</div>
+                    </div>
+                    <div class="field">
+                      <span class="label">Metadados</span>
+                      <div class="mono value">
+Template: base (chunks 1–14)
+Título: Definições e Siglas Essenciais
+Ativo: true
+Embedding gerado em: —</div>
+                    </div>
+                  </div>
+                </div>
+              </details>
+
+              <!-- 2 -->
+              <details class="block">
+                <summary>
+                  <div class="sum-left">
+                    <div class="num">2</div>
+                    <div class="sum-stack">
+                      <div class="sum-title">Lista Completa de Exames de Alto Custo</div>
+                      <div class="sum-meta">Tags: <span class="mono">exames</span> · Embedding: <span class="mono">—</span></div>
+                    </div>
+                  </div>
+                  <div class="sum-right">
+                    <span class="badge active">Ativo</span>
+                    <div class="chev">⌄</div>
+                  </div>
+                </summary>
+                <div class="block-body">
+                  <div class="row">
+                    <div class="field">
+                      <span class="label">Conteúdo</span>
+                      <div class="mono value placeholder" id="conteudo_2">—</div>
+                    </div>
+                    <div class="field">
+                      <span class="label">Metadados</span>
+                      <div class="mono value">
+Template: base (chunks 1–14)
+Título: Lista Completa de Exames de Alto Custo
+Ativo: true
+Embedding gerado em: —</div>
+                    </div>
+                  </div>
+                </div>
+              </details>
+
+              <!-- 3 -->
+              <details class="block">
+                <summary>
+                  <div class="sum-left">
+                    <div class="num">3</div>
+                    <div class="sum-stack">
+                      <div class="sum-title">Exames Ginecológicos Cobertos</div>
+                      <div class="sum-meta">Tags: <span class="mono">exames</span> · Embedding: <span class="mono">—</span></div>
+                    </div>
+                  </div>
+                  <div class="sum-right">
+                    <span class="badge active">Ativo</span>
+                    <div class="chev">⌄</div>
+                  </div>
+                </summary>
+                <div class="block-body">
+                  <div class="row">
+                    <div class="field">
+                      <span class="label">Conteúdo</span>
+                      <div class="mono value placeholder" id="conteudo_3">—</div>
+                    </div>
+                    <div class="field">
+                      <span class="label">Metadados</span>
+                      <div class="mono value">
+Template: base (chunks 1–14)
+Título: Exames Ginecológicos Cobertos
+Ativo: true
+Embedding gerado em: —</div>
+                    </div>
+                  </div>
+                </div>
+              </details>
+
+              <!-- 4 -->
+              <details class="block">
+                <summary>
+                  <div class="sum-left">
+                    <div class="num">4</div>
+                    <div class="sum-stack">
+                      <div class="sum-title">Unidades FEMME Credenciadas</div>
+                      <div class="sum-meta">Tags: <span class="mono">unidades</span> · Embedding: <span class="mono">—</span></div>
+                    </div>
+                  </div>
+                  <div class="sum-right">
+                    <span class="badge active">Ativo</span>
+                    <div class="chev">⌄</div>
+                  </div>
+                </summary>
+                <div class="block-body">
+                  <div class="row">
+                    <div class="field">
+                      <span class="label">Conteúdo</span>
+                      <div class="mono value placeholder" id="conteudo_4">—</div>
+                    </div>
+                    <div class="field">
+                      <span class="label">Metadados</span>
+                      <div class="mono value">
+Template: base (chunks 1–14)
+Título: Unidades FEMME Credenciadas
+Ativo: true
+Embedding gerado em: —</div>
+                    </div>
+                  </div>
+                </div>
+              </details>
+
+              <!-- 5 -->
+              <details class="block">
+                <summary>
+                  <div class="sum-left">
+                    <div class="num">5</div>
+                    <div class="sum-stack">
+                      <div class="sum-title">Autorização para Exames Comuns</div>
+                      <div class="sum-meta">Tags: <span class="mono">autorizacao</span> · Embedding: <span class="mono">—</span></div>
+                    </div>
+                  </div>
+                  <div class="sum-right">
+                    <span class="badge active">Ativo</span>
+                    <div class="chev">⌄</div>
+                  </div>
+                </summary>
+                <div class="block-body">
+                  <div class="row">
+                    <div class="field">
+                      <span class="label">Conteúdo</span>
+                      <div class="mono value placeholder" id="conteudo_5">—</div>
+                    </div>
+                    <div class="field">
+                      <span class="label">Metadados</span>
+                      <div class="mono value">
+Template: base (chunks 1–14)
+Título: Autorização para Exames Comuns
+Ativo: true
+Embedding gerado em: —</div>
+                    </div>
+                  </div>
+                </div>
+              </details>
+
+              <!-- 6 -->
+              <details class="block">
+                <summary>
+                  <div class="sum-left">
+                    <div class="num">6</div>
+                    <div class="sum-stack">
+                      <div class="sum-title">Autorização para Exames de Alto Custo</div>
+                      <div class="sum-meta">Tags: <span class="mono">autorizacao</span> · Embedding: <span class="mono">—</span></div>
+                    </div>
+                  </div>
+                  <div class="sum-right">
+                    <span class="badge active">Ativo</span>
+                    <div class="chev">⌄</div>
+                  </div>
+                </summary>
+                <div class="block-body">
+                  <div class="row">
+                    <div class="field">
+                      <span class="label">Conteúdo</span>
+                      <div class="mono value placeholder" id="conteudo_6">—</div>
+                    </div>
+                    <div class="field">
+                      <span class="label">Metadados</span>
+                      <div class="mono value">
+Template: base (chunks 1–14)
+Título: Autorização para Exames de Alto Custo
+Ativo: true
+Embedding gerado em: —</div>
+                    </div>
+                  </div>
+                </div>
+              </details>
+
+              <!-- 7 -->
+              <details class="block">
+                <summary>
+                  <div class="sum-left">
+                    <div class="num">7</div>
+                    <div class="sum-stack">
+                      <div class="sum-title">Prazos de Análise por Tipo de Exame</div>
+                      <div class="sum-meta">Tags: <span class="mono">regras</span> · Embedding: <span class="mono">—</span></div>
+                    </div>
+                  </div>
+                  <div class="sum-right">
+                    <span class="badge active">Ativo</span>
+                    <div class="chev">⌄</div>
+                  </div>
+                </summary>
+                <div class="block-body">
+                  <div class="row">
+                    <div class="field">
+                      <span class="label">Conteúdo</span>
+                      <div class="mono value placeholder" id="conteudo_7">—</div>
+                    </div>
+                    <div class="field">
+                      <span class="label">Metadados</span>
+                      <div class="mono value">
+Template: base (chunks 1–14)
+Título: Prazos de Análise por Tipo de Exame
+Ativo: true
+Embedding gerado em: —</div>
+                    </div>
+                  </div>
+                </div>
+              </details>
+
+              <!-- 8 -->
+              <details class="block">
+                <summary>
+                  <div class="sum-left">
+                    <div class="num">8</div>
+                    <div class="sum-stack">
+                      <div class="sum-title">Regras Completas do Pedido Médico</div>
+                      <div class="sum-meta">Tags: <span class="mono">regras</span> · Embedding: <span class="mono">—</span></div>
+                    </div>
+                  </div>
+                  <div class="sum-right">
+                    <span class="badge active">Ativo</span>
+                    <div class="chev">⌄</div>
+                  </div>
+                </summary>
+                <div class="block-body">
+                  <div class="row">
+                    <div class="field">
+                      <span class="label">Conteúdo</span>
+                      <div class="mono value placeholder" id="conteudo_8">—</div>
+                    </div>
+                    <div class="field">
+                      <span class="label">Metadados</span>
+                      <div class="mono value">
+Template: base (chunks 1–14)
+Título: Regras Completas do Pedido Médico
+Ativo: true
+Embedding gerado em: —</div>
+                    </div>
+                  </div>
+                </div>
+              </details>
+
+              <!-- 9 -->
+              <details class="block">
+                <summary>
+                  <div class="sum-left">
+                    <div class="num">9</div>
+                    <div class="sum-stack">
+                      <div class="sum-title">Quando Exigir CID/HD/Indicação Clínica</div>
+                      <div class="sum-meta">Tags: <span class="mono">regras</span> · Embedding: <span class="mono">—</span></div>
+                    </div>
+                  </div>
+                  <div class="sum-right">
+                    <span class="badge active">Ativo</span>
+                    <div class="chev">⌄</div>
+                  </div>
+                </summary>
+                <div class="block-body">
+                  <div class="row">
+                    <div class="field">
+                      <span class="label">Conteúdo</span>
+                      <div class="mono value placeholder" id="conteudo_9">—</div>
+                    </div>
+                    <div class="field">
+                      <span class="label">Metadados</span>
+                      <div class="mono value">
+Template: base (chunks 1–14)
+Título: Quando Exigir CID/HD/Indicação Clínica
+Ativo: true
+Embedding gerado em: —</div>
+                    </div>
+                  </div>
+                </div>
+              </details>
+
+              <!-- 10 -->
+              <details class="block">
+                <summary>
+                  <div class="sum-left">
+                    <div class="num">10</div>
+                    <div class="sum-stack">
+                      <div class="sum-title">Limitações de Quantidade por Código</div>
+                      <div class="sum-meta">Tags: <span class="mono">regras</span> · Embedding: <span class="mono">—</span></div>
+                    </div>
+                  </div>
+                  <div class="sum-right">
+                    <span class="badge active">Ativo</span>
+                    <div class="chev">⌄</div>
+                  </div>
+                </summary>
+                <div class="block-body">
+                  <div class="row">
+                    <div class="field">
+                      <span class="label">Conteúdo</span>
+                      <div class="mono value placeholder" id="conteudo_10">—</div>
+                    </div>
+                    <div class="field">
+                      <span class="label">Metadados</span>
+                      <div class="mono value">
+Template: base (chunks 1–14)
+Título: Limitações de Quantidade por Código
+Ativo: true
+Embedding gerado em: —</div>
+                    </div>
+                  </div>
+                </div>
+              </details>
+
+              <!-- 11 -->
+              <details class="block">
+                <summary>
+                  <div class="sum-left">
+                    <div class="num">11</div>
+                    <div class="sum-stack">
+                      <div class="sum-title">Como Solicitar Autorização (Fluxo)</div>
+                      <div class="sum-meta">Tags: <span class="mono">autorizacao</span> · Embedding: <span class="mono">—</span></div>
+                    </div>
+                  </div>
+                  <div class="sum-right">
+                    <span class="badge active">Ativo</span>
+                    <div class="chev">⌄</div>
+                  </div>
+                </summary>
+                <div class="block-body">
+                  <div class="row">
+                    <div class="field">
+                      <span class="label">Conteúdo</span>
+                      <div class="mono value placeholder" id="conteudo_11">—</div>
+                    </div>
+                    <div class="field">
+                      <span class="label">Metadados</span>
+                      <div class="mono value">
+Template: base (chunks 1–14)
+Título: Como Solicitar Autorização (Fluxo)
+Ativo: true
+Embedding gerado em: —</div>
+                    </div>
+                  </div>
+                </div>
+              </details>
+
+              <!-- 12 -->
+              <details class="block">
+                <summary>
+                  <div class="sum-left">
+                    <div class="num">12</div>
+                    <div class="sum-stack">
+                      <div class="sum-title">Contatos e Códigos das Unidades</div>
+                      <div class="sum-meta">Tags: <span class="mono">unidades</span> · Embedding: <span class="mono">—</span></div>
+                    </div>
+                  </div>
+                  <div class="sum-right">
+                    <span class="badge active">Ativo</span>
+                    <div class="chev">⌄</div>
+                  </div>
+                </summary>
+                <div class="block-body">
+                  <div class="row">
+                    <div class="field">
+                      <span class="label">Conteúdo</span>
+                      <div class="mono value placeholder" id="conteudo_12">—</div>
+                    </div>
+                    <div class="field">
+                      <span class="label">Metadados</span>
+                      <div class="mono value">
+Template: base (chunks 1–14)
+Título: Contatos e Códigos das Unidades
+Ativo: true
+Embedding gerado em: —</div>
+                    </div>
+                  </div>
+                </div>
+              </details>
+
+              <!-- 13 -->
+              <details class="block">
+                <summary>
+                  <div class="sum-left">
+                    <div class="num">13</div>
+                    <div class="sum-stack">
+                      <div class="sum-title">Planos e Restrições</div>
+                      <div class="sum-meta">Tags: <span class="mono">planos</span> · Embedding: <span class="mono">—</span></div>
+                    </div>
+                  </div>
+                  <div class="sum-right">
+                    <span class="badge active">Ativo</span>
+                    <div class="chev">⌄</div>
+                  </div>
+                </summary>
+                <div class="block-body">
+                  <div class="row">
+                    <div class="field">
+                      <span class="label">Conteúdo</span>
+                      <div class="mono value placeholder" id="conteudo_13">—</div>
+                    </div>
+                    <div class="field">
+                      <span class="label">Metadados</span>
+                      <div class="mono value">
+Template: base (chunks 1–14)
+Título: Planos e Restrições
+Ativo: true
+Embedding gerado em: —</div>
+                    </div>
+                  </div>
+                </div>
+              </details>
+
+              <!-- 14 -->
+              <details class="block">
+                <summary>
+                  <div class="sum-left">
+                    <div class="num">14</div>
+                    <div class="sum-stack">
+                      <div class="sum-title">Credenciamento e Informações Gerais</div>
+                      <div class="sum-meta">Tags: <span class="mono">planos</span> · Embedding: <span class="mono">—</span></div>
+                    </div>
+                  </div>
+                  <div class="sum-right">
+                    <span class="badge active">Ativo</span>
+                    <div class="chev">⌄</div>
+                  </div>
+                </summary>
+                <div class="block-body">
+                  <div class="row">
+                    <div class="field">
+                      <span class="label">Conteúdo</span>
+                      <div class="mono value placeholder" id="conteudo_14">—</div>
+                    </div>
+                    <div class="field">
+                      <span class="label">Metadados</span>
+                      <div class="mono value">
+Template: base (chunks 1–14)
+Título: Credenciamento e Informações Gerais
+Ativo: true
+Embedding gerado em: —</div>
+                    </div>
+                  </div>
+                </div>
+              </details>
+
+            </div>
+
+            <div class="hint">
+              Dica: esta estrutura é ideal para “preview do PDF”. Sua aplicação pode preencher:
+              <span class="mono">nomeConvenio, emails, telefones, urlPortal, urlPlanos</span> e os
+              <span class="mono">conteudo_1…conteudo_14</span>.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    
+  </main>
+
+  <script>
+    /**
+     * Modelo de dados que virá do backend.
+     * - Campos em branco devem continuar aparecendo (com "—").
+     * - Você pode trocar esse objeto por um fetch real.
+     */
+    const convenioData = {
+      nome_convenio: "AMIL",
+      base_atualizada_em: "",
+
+      email_contato: "",
+      email_duvidas: "",
+      telefone_contato: "",
+      telefone_convenio: "",
+
+      url_portal: "",
+      url_planos: "",
+
+      // Conteúdo dos 14 chunks
+      blocos: Array.from({ length: 14 }, (_, i) => ({
+        index: i + 1,
+        ativo: true,
+        tags: "",
+        embedding_gerado_em: "",
+        conteudo: ""
+      }))
+    };
+
+    function setText(id, value){
+      const el = document.getElementById(id);
+      if(!el) return;
+
+      const v = (value ?? "").toString().trim();
+      if(v){
+        el.textContent = v;
+        el.classList.remove("placeholder");
+      }else{
+        el.textContent = "—";
+        el.classList.add("placeholder");
+      }
+    }
+
+    function hydrateUI(data){
+      setText("nomeConvenio", data.nome_convenio);
+      setText("baseAtualizadaEm", data.base_atualizada_em);
+
+      setText("emailContato", data.email_contato);
+      setText("emailDuvidas", data.email_duvidas);
+      setText("telefoneContato", data.telefone_contato);
+      setText("telefoneConvenio", data.telefone_convenio);
+
+      setText("urlPortal", data.url_portal);
+      setText("urlPlanos", data.url_planos);
+
+      (data.blocos || []).forEach(b => {
+        setText(`conteudo_${b.index}`, b.conteudo);
+      });
+    }
+
+    // Exemplos de ações
+    function handleGenerate(){
+      // Aqui você chamaria sua rota do backend para gerar o PDF
+      // Ex.: fetch("/api/convenios/123/pdf", { method: "POST" })
+      alert("Ação: gerar PDF (integre com o backend).");
+    }
+
+    function handleCopyJson(){
+      const json = JSON.stringify(convenioData, null, 2);
+      navigator.clipboard.writeText(json).then(() => {
+        alert("JSON copiado para a área de transferência.");
+      }).catch(() => {
+        alert("Não foi possível copiar. (Permissões do navegador)");
+      });
+    }
+
+    function handlePrint(){
+      window.print();
+    }
+
+    // Inicializa UI
+    hydrateUI(convenioData);
+  </script>
+</body>
+</html>

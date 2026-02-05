@@ -1,0 +1,251 @@
+/* BOT FEMME - Custom Admin Styles */
+/* Criado para eliminar CSS inline e seguir padrões de desenvolvimento */
+
+/* ============================================
+   BADGES E INDICADORES
+   ============================================ */
+
+/* Badge padrão */
+.badge-default {
+    background-color: #2ecc71;
+    color: white;
+    padding: 3px 8px;
+    border-radius: 3px;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+/* Badge de categoria */
+.badge-category {
+    color: white;
+    padding: 3px 10px;
+    border-radius: 3px;
+    font-size: 11px;
+    font-weight: 500;
+}
+
+.badge-category-definicoes {
+    background-color: #3498db;
+}
+
+.badge-category-exames {
+    background-color: #9b59b6;
+}
+
+.badge-category-autorizacao {
+    background-color: #e67e22;
+}
+
+.badge-category-regras {
+    background-color: #e74c3c;
+}
+
+.badge-category-unidades {
+    background-color: #1abc9c;
+}
+
+.badge-category-planos {
+    background-color: #34495e;
+}
+
+/* Badge de template */
+.badge-template {
+    background-color: #95a5a6;
+    color: white;
+    padding: 2px 8px;
+    border-radius: 3px;
+    font-size: 11px;
+}
+
+.badge-template-order {
+    background-color: #3498db;
+    color: white;
+    padding: 2px 8px;
+    border-radius: 3px;
+    font-size: 10px;
+    font-weight: 500;
+    margin-right: 4px;
+}
+
+/* Badge mini para contadores */
+.badge-mini {
+    color: white;
+    padding: 1px 5px;
+    border-radius: 2px;
+    font-size: 9px;
+    margin-left: 2px;
+    font-weight: 600;
+}
+
+/* ============================================
+   STATUS E INDICADORES
+   ============================================ */
+
+/* Status de embedding */
+.status-success {
+    color: green;
+    font-weight: bold;
+}
+
+.status-error {
+    color: red;
+    font-weight: bold;
+}
+
+.status-warning {
+    color: #f39c12;
+    font-weight: bold;
+}
+
+.status-muted {
+    color: #95a5a6;
+}
+
+.status-info {
+    color: #3498db;
+}
+
+/* Ícones de status */
+.icon-check {
+    color: green;
+}
+
+.icon-cross {
+    color: red;
+}
+
+.icon-warning {
+    color: #95a5a6;
+}
+
+/* ============================================
+   BOTÕES CUSTOMIZADOS
+   ============================================ */
+
+/* Botão de regenerar embedding */
+.btn-regenerate {
+    margin-left: 10px;
+    background-color: #f39c12 !important;
+    border-color: #e67e22 !important;
+    color: white !important;
+}
+
+.btn-regenerate:hover {
+    background-color: #e67e22 !important;
+    border-color: #d35400 !important;
+}
+
+/* Botão de gerar embedding */
+.btn-generate {
+    margin-left: 10px;
+}
+
+/* ============================================
+   PERCENTAGENS E MÉTRICAS
+   ============================================ */
+
+.percentage-high {
+    color: #27ae60;
+    font-weight: bold;
+}
+
+.percentage-medium {
+    color: #f39c12;
+    font-weight: bold;
+}
+
+.percentage-low {
+    color: #e74c3c;
+    font-weight: bold;
+}
+
+/* ============================================
+   LATÊNCIA E CUSTOS
+   ============================================ */
+
+.latency-fast {
+    color: green;
+}
+
+.latency-medium {
+    color: orange;
+}
+
+.latency-slow {
+    color: red;
+}
+
+.cost-low {
+    color: green;
+}
+
+.cost-high {
+    color: red;
+}
+
+/* ============================================
+   LINKS E NAVEGAÇÃO
+   ============================================ */
+
+.link-clean {
+    text-decoration: none;
+}
+
+.link-clean:hover {
+    text-decoration: underline;
+}
+
+/* ============================================
+   TEXTO E TIPOGRAFIA
+   ============================================ */
+
+.text-muted-small {
+    color: #7f8c8d;
+    font-size: 11px;
+}
+
+.text-truncate-30 {
+    display: inline-block;
+    max-width: 30ch;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* ============================================
+   UTILITÁRIOS
+   ============================================ */
+
+.ml-2 {
+    margin-left: 2px;
+}
+
+.ml-4 {
+    margin-left: 4px;
+}
+
+.ml-10 {
+    margin-left: 10px;
+}
+
+.mr-4 {
+    margin-right: 4px;
+}
+
+/* ============================================
+   RESPONSIVIDADE
+   ============================================ */
+
+@media (max-width: 768px) {
+    .badge-category,
+    .badge-template {
+        font-size: 9px;
+        padding: 2px 6px;
+    }
+    
+    .btn-regenerate,
+    .btn-generate {
+        margin-left: 5px;
+        font-size: 11px;
+    }
+}

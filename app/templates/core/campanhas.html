@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ page_title }} - FEMME Integra{% endblock %}
+
+{% block content %}
+<div class="page">
+  <!-- Page Header -->
+  <section class="page-header">
+    <h1 class="page-title">{{ page_title }}</h1>
+    <p class="page-subtitle">{{ page_description }}</p>
+  </section>
+
+  <!-- Content -->
+  <section class="card">
+    <div class="card-header">
+      <h2 class="card-title">Campanhas Vigentes</h2>
+      <span class="badge badge-success">Atualizado</span>
+    </div>
+    
+    <div style="margin-bottom: var(--spacing-4);">
+      <p class="card-subtitle">
+        Acompanhe as campanhas e promoções ativas do FEMME.
+      </p>
+    </div>
+    
+    <!-- Embed Google Sheets ou outro conteúdo -->
+    <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: var(--radius-lg); border: 1px solid var(--femme-border);">
+      <iframe 
+        src="https://docs.google.com/spreadsheets/d/e/YOUR_SHEET_ID/pubhtml?widget=true&amp;headers=false"
+        style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0;"
+        allowfullscreen
+        loading="lazy"
+        title="Planilha de Campanhas Ativas"
+      ></iframe>
+    </div>
+    
+    <div style="margin-top: var(--spacing-4);">
+      <p class="text-sm text-muted">
+        <strong>Dica:</strong> Mantenha-se atualizado sobre as campanhas para oferecer o melhor atendimento aos pacientes.
+      </p>
+    </div>
+  </section>
+</div>
+{% endblock %}

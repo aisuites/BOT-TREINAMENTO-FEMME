@@ -1,0 +1,57 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  
+  <title>{% block title %}FEMME Integra{% endblock %}</title>
+  
+  <!-- Favicon (adicionar depois) -->
+  <link rel="icon" type="image/svg+xml" href="{% static 'img/favicon.svg' %}">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- CSS Global -->
+  <link rel="stylesheet" href="{% static 'css/base.css' %}">
+  <link rel="stylesheet" href="{% static 'css/components.css' %}">
+  
+  <!-- CSS Específico da Página -->
+  {% block extra_css %}{% endblock %}
+  
+  <!-- Meta Tags para SEO (opcional) -->
+  <meta name="description" content="{% block meta_description %}Central de Dúvidas FEMME - Sistema interno de conhecimento{% endblock %}">
+  <meta name="robots" content="noindex, nofollow">
+</head>
+<body class="{% block body_class %}{% endblock %}">
+  
+  <!-- App Shell -->
+  <div class="app-shell min-h-screen flex flex-col">
+    
+    <!-- Header (apenas se autenticado) -->
+    {% if user.is_authenticated %}
+      {% include 'components/header.html' %}
+    {% endif %}
+    
+    <!-- Main Content -->
+    <main class="flex-1">
+      {% block content %}{% endblock %}
+    </main>
+    
+    <!-- Footer (se necessário no futuro) -->
+    {% block footer %}{% endblock %}
+    
+  </div>
+  
+  <!-- JavaScript Global -->
+  <script src="{% static 'js/main.js' %}" defer></script>
+  
+  <!-- JavaScript Específico da Página -->
+  {% block extra_js %}{% endblock %}
+  
+</body>
+</html>

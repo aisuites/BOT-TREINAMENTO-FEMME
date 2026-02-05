@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Novo Convênio - FEMME{% endblock %}
+
+{% block extra_css %}
+  <link rel="stylesheet" href="{% static 'css/pages/convenios.css' %}?v=20260111-001">
+{% endblock %}
+
+{% block content %}
+<div class="convenios-container">
+  <!-- Header -->
+  <div class="convenios-header">
+    <div>
+      <h1>➕ Novo Convênio</h1>
+      <p class="subtitle">Crie um novo convênio. Os 14 chunks padrão serão gerados automaticamente.</p>
+    </div>
+    <a href="{% url 'convenios' %}" class="btn btn-secondary">
+      ← Voltar
+    </a>
+  </div>
+
+  <!-- Formulário -->
+  <div class="card form-card">
+    <div class="card-body">
+      <form method="post" class="convenio-form">
+        {% csrf_token %}
+        
+        {% if form.non_field_errors %}
+        <div class="alert alert-error">
+          {{ form.non_field_errors }}
+        </div>
+        {% endif %}
+        
+        <div class="form-grid">
+          <!-- Nome -->
+          <div class="form-group {% if form.name.errors %}has-error{% endif %}">
+            <label for="{{ form.name.id_for_label }}" class="form-label required">
+              {{ form.name.label }}
+            </label>
+            {{ form.name }}
+            {% if form.name.help_text %}
+            <small class="form-help">{{ form.name.help_text }}</small>
+            {% endif %}
+            {% if form.name.errors %}
+            <div class="form-error">{{ form.name.errors.0 }}</div>
+            {% endif %}
+          </div>
+          
+          <!-- Código -->
+          <div class="form-group {% if form.code.errors %}has-error{% endif %}">
+            <label for="{{ form.code.id_for_label }}" class="form-label required">
+              {{ form.code.label }}
+            </label>
+            {{ form.code }}
+            {% if form.code.help_text %}
+            <small class="form-help">{{ form.code.help_text }}</small>
+            {% endif %}
+            {% if form.code.errors %}
+            <div class="form-error">{{ form.code.errors.0 }}</div>
+            {% endif %}
+          </div>
+        </div>
+        
+        <!-- Info Box -->
+        <div class="info-box">
+          <div class="info-icon">ℹ️</div>
+          <div class="info-content">
+            <strong>O que acontece ao criar?</strong>
+            <ul>
+              <li>Convênio será criado com status <strong>Inativo</strong></li>
+              <li><strong>14 chunks padrão</strong> serão gerados automaticamente</li>
+              <li>Você será redirecionado para editar os chunks</li>
+              <li>Após preencher e gerar embeddings, o convênio será <strong>ativado automaticamente</strong></li>
+            </ul>
+          </div>
+        </div>
+        
+        <!-- Botões -->
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary btn-lg">
+            <span class="btn-icon">✓</span>
+            Criar Convênio
+          </button>
+          <a href="{% url 'convenios' %}" class="btn btn-secondary btn-lg">
+            Cancelar
+          </a>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

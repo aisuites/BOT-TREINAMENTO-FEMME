@@ -1,0 +1,218 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>FEMME - Acesso à Central</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --femme-purple: #58236d;
+      --femme-purple-soft: #b8a1c6;
+      --femme-bg: #fefefe;
+      --femme-text: #333333;
+      --femme-border: #e7e3ee;
+      --femme-shadow: 0 18px 45px rgba(88, 35, 109, 0.25);
+      --radius-lg: 18px;
+      --radius-pill: 999px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      font-family: "Quicksand", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      background: radial-gradient(circle at 0% 0%, rgba(184, 161, 198, 0.18) 0, transparent 55%),
+                  radial-gradient(circle at 100% 100%, rgba(88, 35, 109, 0.18) 0, transparent 55%),
+                  #fdfbff;
+      color: var(--femme-text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+    }
+    .login-shell {
+      width: 100%;
+      max-width: 1060px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+      gap: 32px;
+      align-items: center;
+    }
+    @media (max-width: 900px) {
+      .login-shell { grid-template-columns: minmax(0, 1fr); }
+      .hero { display: none; }
+    }
+    .hero { padding-right: 12px; }
+    .hero-logo { display: inline-flex; align-items: center; gap: 12px; margin-bottom: 20px; }
+    .brand-logo {
+      width: 52px; height: 52px; border-radius: 40% 60% 55% 45%;
+      background: radial-gradient(circle at 30% 30%, #b8a1c6 0, #58236d 55%, #32123f 100%);
+      position: relative; overflow: hidden; box-shadow: 0 10px 25px rgba(50, 18, 63, 0.4);
+    }
+    .brand-logo::after {
+      content: ""; position: absolute; inset: 10px; border-radius: 999px;
+      border: 1px solid rgba(254, 254, 254, 0.65);
+    }
+    .brand-text { display: flex; flex-direction: column; gap: 2px; }
+    .brand-name { font-weight: 700; font-size: 1.35rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--femme-purple); }
+    .brand-subtitle { font-size: 0.9rem; color: #6d6d6d; }
+    .hero-title { font-size: 2.1rem; font-weight: 700; color: var(--femme-purple); margin-bottom: 8px; }
+    .hero-highlight { color: var(--femme-purple-soft); font-weight: 700; }
+    .hero-text { font-size: 0.98rem; color: #555; max-width: 420px; margin-bottom: 22px; }
+    .hero-pill { display: inline-flex; align-items: center; gap: 8px; font-size: 0.8rem; padding: 6px 12px; border-radius: 999px; background: rgba(184, 161, 198, 0.16); color: var(--femme-purple); margin-bottom: 12px; }
+    .hero-pill-badge {
+      width: 18px; height: 18px; border-radius: 50%; background: linear-gradient(135deg, #f8c1de, #ffffff);
+      display: flex; align-items: center; justify-content: center; font-size: 0.7rem; font-weight: 700;
+      border: 1px solid rgba(255, 255, 255, 0.9); box-shadow: 0 3px 8px rgba(88, 35, 109, 0.35);
+    }
+    .hero-tagline { font-size: 0.85rem; color: #777; }
+    .login-card {
+      background: #ffffff; border-radius: var(--radius-lg); box-shadow: var(--femme-shadow);
+      padding: 26px 26px 24px; border: 1px solid rgba(184, 161, 198, 0.28); max-width: 420px; width: 100%; margin-left: auto;
+    }
+    @media (max-width: 900px) {.login-card { margin: 0 auto; }}
+    .login-header { margin-bottom: 18px; }
+    .login-title { font-size: 1.4rem; font-weight: 700; color: var(--femme-purple); margin-bottom: 4px; }
+    .login-subtitle { font-size: 0.9rem; color: #777; }
+    .field-group { margin-bottom: 14px; display: flex; flex-direction: column; gap: 6px; }
+    .field-label { font-size: 0.85rem; font-weight: 600; color: #555; }
+    .field-input {
+      border-radius: 10px; border: 1px solid var(--femme-border); padding: 9px 12px; font-size: 0.92rem;
+      font-family: inherit; outline: none; background-color: #fcfbff;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+    }
+    .field-input:focus { border-color: var(--femme-purple-soft); box-shadow: 0 0 0 2px rgba(184, 161, 198, 0.35); background-color: #ffffff; }
+    .field-input::placeholder { color: #b0a6b8; }
+    .password-wrapper {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .toggle-password {
+      position: absolute;
+      right: 10px;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      padding: 4px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .eye {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 2px solid var(--femme-purple);
+      position: relative;
+    }
+    .eye::after {
+      content: '';
+      position: absolute;
+      width: 10px;
+      height: 2px;
+      background: var(--femme-purple);
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+    }
+    .error-box {
+      background: rgba(255, 99, 132, 0.12);
+      border: 1px solid rgba(255, 99, 132, 0.4);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.85rem;
+      color: #b30029;
+      margin-bottom: 12px;
+    }
+    .login-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 16px; font-size: 0.82rem; }
+    .checkbox { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; user-select: none; }
+    .checkbox input { width: 14px; height: 14px; border-radius: 4px; border: 1px solid var(--femme-border); accent-color: var(--femme-purple); }
+    .link { color: var(--femme-purple); text-decoration: none; font-weight: 600; }
+    .link:hover { text-decoration: underline; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      border-radius: var(--radius-pill); padding: 10px 18px; font-size: 0.95rem; font-weight: 600;
+      border: none; cursor: pointer; width: 100%; background: var(--femme-purple); color: #ffffff;
+      box-shadow: 0 8px 20px rgba(88, 35, 109, 0.4);
+    }
+    .btn:hover { transform: translateY(-1px); box-shadow: 0 10px 26px rgba(88, 35, 109, 0.5); background: #4a1c5e; }
+    .btn-icon { width: 18px; height: 18px; border-radius: 50%; border: 2px solid rgba(255, 255, 255, 0.85); display: inline-flex; align-items: center; justify-content: center; font-size: 0.7rem; }
+    .login-footer-text { margin-top: 14px; font-size: 0.8rem; color: #888; text-align: center; }
+    .login-footer-text strong { color: var(--femme-purple); font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div class="login-shell">
+    <section class="hero">
+      <div class="hero-logo">
+        <div class="brand-logo" aria-hidden="true"></div>
+        <div class="brand-text">
+          <div class="brand-name">FEMME</div>
+          <div class="brand-subtitle">Laboratório da Mulher · Amor por ela</div>
+        </div>
+      </div>
+      <div class="hero-pill">
+        <div class="hero-pill-badge">❤</div>
+        <div>
+          Central interna de dúvidas<br />
+          <span class="hero-tagline">Cuidado também com quem cuida.</span>
+        </div>
+      </div>
+      <h1 class="hero-title">
+        Informação segura,<br />
+        <span class="hero-highlight">para acolher melhor cada paciente.</span>
+      </h1>
+      <p class="hero-text">
+        Acesse a central inteligente do FEMME para consultar regras de convênios,
+        procedimentos e orientações internas. Tudo alinhado às diretrizes oficiais
+        do laboratório, em um só lugar.
+      </p>
+    </section>
+
+    <section class="login-card" aria-label="Acesso à central FEMME">
+      <header class="login-header">
+        <h2 class="login-title">Entrar na Central FEMME</h2>
+        <p class="login-subtitle">
+          Use seu usuário interno para acessar a central de dúvidas e o assistente de IA.
+        </p>
+      </header>
+
+      <form method="post" action="{% url 'ui:login' %}">
+        {% csrf_token %}
+        {% if error %}
+          <div class="error-box">{{ error }}</div>
+        {% endif %}
+        <div class="field-group">
+          <label for="username" class="field-label">Usuário</label>
+          <input type="text" id="username" name="username" class="field-input" placeholder="seu.usuario@femme.com.br" autocomplete="username" required />
+        </div>
+        <div class="field-group">
+          <label for="password" class="field-label">Senha</label>
+          <div class="password-wrapper">
+            <input type="password" id="password" name="password" class="field-input" placeholder="Digite sua senha" autocomplete="current-password" required />
+            <button type="button" class="toggle-password" aria-label="Mostrar senha">
+              <span class="eye" aria-hidden="true"></span>
+            </button>
+          </div>
+        </div>
+        <div class="login-row">
+          <label class="checkbox">
+            <input type="checkbox" name="remember" />
+            <span>Permanecer conectado</span>
+          </label>
+          <a href="#" class="link">Esqueci minha senha</a>
+        </div>
+        <button type="submit" class="btn">
+          <span class="btn-icon">→</span>
+          Acessar central
+        </button>
+        <p class="login-footer-text">
+          <span>Ambiente de uso interno do FEMME.</span>
+          <span><strong>Em caso de dúvidas sobre o acesso, contate o TI.</strong></span>
+        </p>
+      </form>
+    </section>
+  </div>
+</body>
+</html>

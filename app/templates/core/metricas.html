@@ -1,0 +1,220 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Métricas de Uso - FEMME{% endblock %}
+
+{% block extra_css %}
+  <link rel="stylesheet" href="{% static 'css/pages/metricas.css' %}?v=20260111-001">
+{% endblock %}
+
+{% block content %}
+<div class="metricas-container">
+  <!-- Header -->
+  <div class="metricas-header">
+    <h1>📊 Métricas de Uso - Chat FEMME</h1>
+    <p class="subtitle">Análise de perguntas e uso do assistente virtual</p>
+  </div>
+
+  <!-- Filtros -->
+  <div class="metricas-filtros card">
+    <div class="filtros-row">
+      <div class="filtro-item">
+        <label for="data-inicio">Data Início</label>
+        <input type="date" id="data-inicio">
+      </div>
+      
+      <div class="filtro-item">
+        <label for="data-fim">Data Fim</label>
+        <input type="date" id="data-fim">
+      </div>
+      
+      <div class="filtro-actions">
+        <button id="btn-aplicar-filtro" class="btn btn-primary">
+          <span class="btn-icon">🔍</span>
+          Aplicar
+        </button>
+        <button id="btn-download-pdf" class="btn btn-secondary">
+          <span class="btn-icon">📄</span>
+          Baixar PDF
+        </button>
+      </div>
+    </div>
+    
+    <div class="filtro-info">
+      <span id="periodo-info">Período: Últimos 30 dias</span>
+    </div>
+  </div>
+
+  <!-- Loading -->
+  <div id="loading" class="loading-container" style="display: none;">
+    <div class="spinner"></div>
+    <p>Carregando métricas...</p>
+  </div>
+
+  <!-- Erro -->
+  <div id="erro-container" class="erro-container" style="display: none;">
+    <p id="erro-mensagem"></p>
+  </div>
+
+  <!-- Cards de Totais -->
+  <div id="totais-container" class="totais-grid">
+    <div class="card total-card">
+      <div class="total-icon">💬</div>
+      <div class="total-content">
+        <h3 id="total-perguntas">-</h3>
+        <p>Total de Perguntas</p>
+      </div>
+    </div>
+    
+    <div class="card total-card">
+      <div class="total-icon">🤖</div>
+      <div class="total-content">
+        <h3 id="perguntas-gpt">-</h3>
+        <p>Perguntas GPT</p>
+      </div>
+    </div>
+    
+    <div class="card total-card">
+      <div class="total-icon">❓</div>
+      <div class="total-content">
+        <h3 id="perguntas-faq">-</h3>
+        <p>Perguntas FAQ</p>
+      </div>
+    </div>
+    
+    <div class="card total-card">
+      <div class="total-icon">👥</div>
+      <div class="total-content">
+        <h3 id="usuarios-unicos">-</h3>
+        <p>Usuários Únicos</p>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Cards de Custos e Tokens -->
+  <div class="totais-grid metricas-custos">
+    <div class="card total-card">
+      <div class="total-icon">💰</div>
+      <div class="total-content">
+        <h3 id="custo-embedding">-</h3>
+        <p>Custo Embedding (¢)</p>
+      </div>
+    </div>
+    
+    <div class="card total-card">
+      <div class="total-icon">💸</div>
+      <div class="total-content">
+        <h3 id="custo-llm">-</h3>
+        <p>Custo LLM (¢)</p>
+      </div>
+    </div>
+    
+    <div class="card total-card">
+      <div class="total-icon">💵</div>
+      <div class="total-content">
+        <h3 id="custo-total">-</h3>
+        <p>Custo Total (¢)</p>
+      </div>
+    </div>
+    
+    <div class="card total-card">
+      <div class="total-icon">🔢</div>
+      <div class="total-content">
+        <h3 id="tokens-total">-</h3>
+        <p>Tokens Total</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Seção 1: Perguntas por Dia -->
+  <div class="metricas-secao">
+    <h2>1. Perguntas por Dia</h2>
+    
+    <div class="graficos-row">
+      <!-- Gráfico de Linha -->
+      <div class="card grafico-card">
+        <h3>Evolução Temporal</h3>
+        <canvas id="grafico-linha"></canvas>
+      </div>
+      
+      <!-- Gráfico de Pizza -->
+      <div class="card grafico-card grafico-pizza">
+        <h3>Distribuição GPT vs FAQ</h3>
+        <canvas id="grafico-pizza"></canvas>
+        <div class="legenda-pizza">
+          <div class="legenda-item">
+            <span class="legenda-cor" style="background: #6B46C1;"></span>
+            <span>GPT</span>
+          </div>
+          <div class="legenda-item">
+            <span class="legenda-cor" style="background: #8B5CF6;"></span>
+            <span>FAQ 5+</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Seção 2: Perguntas por Área -->
+  <div class="metricas-secao">
+    <h2>2. Perguntas por Área</h2>
+    
+    <div class="card grafico-card">
+      <canvas id="grafico-area"></canvas>
+    </div>
+    
+    <div class="card tabela-card">
+      <table id="tabela-area">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Área</th>
+            <th>Qtd. Perguntas</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- Preenchido via JS -->
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Seção 3: Perguntas por Convênio -->
+  <div class="metricas-secao">
+    <h2>3. Perguntas por Convênio</h2>
+    
+    <div class="card grafico-card">
+      <canvas id="grafico-convenio"></canvas>
+    </div>
+    
+    <div class="card tabela-card">
+      <table id="tabela-convenio">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Convênio</th>
+            <th>Qtd. Perguntas</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- Preenchido via JS -->
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  
+  <!-- jsPDF e html2canvas para PDF -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  
+  <script>
+    const API_URL = "{% url 'metricas-dados' %}";
+  </script>
+  <script src="{% static 'js/pages/metricas.js' %}?v=20260111-003"></script>
+{% endblock %}

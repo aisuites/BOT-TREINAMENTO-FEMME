@@ -1,0 +1,139 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Dashboard - FEMME Integra{% endblock %}
+
+{% block extra_css %}
+  <link rel="stylesheet" href="{% static 'css/pages/dashboard.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="page">
+  <!-- Page Header -->
+  <section class="page-header">
+    <h1 class="page-title">Central Inteligente FEMME</h1>
+    <p class="page-subtitle">
+      Tire dúvidas sobre convênios, procedimentos e rotinas internas com rapidez e segurança.
+      O assistente de IA responde apenas com informações oficiais do FEMME.
+    </p>
+  </section>
+
+  <!-- Layout Grid -->
+  <section class="layout-grid">
+    
+    <!-- Card de Configuração -->
+    <article class="card">
+      <header class="card-header">
+        <div>
+          <h2 class="card-title">Configurar consulta</h2>
+          <p class="card-subtitle">Selecione o contexto antes de iniciar a conversa.</p>
+        </div>
+        <span class="badge badge-soft">Uso interno</span>
+      </header>
+
+      <!-- Filtros -->
+      <div class="filters">
+        <div class="field-group">
+          <label for="area" class="field-label">Área de atuação</label>
+          <select id="area" name="area">
+            <option value="">Selecione uma área</option>
+            {% for area in areas %}
+              <option value="{{ area.id }}">{{ area.name }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        
+        <div class="field-group">
+          <label for="convenio" class="field-label">Convênio</label>
+          <select id="convenio" name="convenio">
+            <option value="">Selecione o convênio</option>
+            {% for convenio in convenios %}
+              <option value="{{ convenio.id }}">{{ convenio.name }}</option>
+            {% endfor %}
+          </select>
+        </div>
+      </div>
+
+      <!-- Alert Box -->
+      <div id="selection-alert" class="error-box is-hidden"></div>
+
+      <!-- Ações -->
+      <div class="actions">
+        <button type="button" class="btn btn-secondary" id="btn-faq">
+          <span class="btn-icon">?</span>
+          Ver perguntas frequentes
+        </button>
+        <button type="button" class="btn btn-primary" id="btn-chat-toggle">
+          <span class="btn-icon">IA</span>
+          Perguntar ao assistente
+        </button>
+      </div>
+
+      <p class="card-subtitle">
+        O assistente responde apenas com base na base de conhecimento revisada pelo FEMME.
+        Em casos duvidosos ou fora da base, encaminhe ao setor responsável.
+      </p>
+    </article>
+
+    <!-- Card de FAQs (inicialmente oculto) -->
+    <article class="card faq-wrapper is-hidden" id="faq-card">
+      <header class="chat-header">
+        <div>
+          <h2 class="card-title">Perguntas frequentes</h2>
+          <p class="card-subtitle" style="margin:0;">FAQ oficial do convênio selecionado.</p>
+        </div>
+      </header>
+      <div class="faq-list" id="faq-list">
+        <p class="card-subtitle">Selecione um convênio e clique em "Ver perguntas frequentes".</p>
+      </div>
+    </article>
+
+    <!-- Card de Chat (inicialmente oculto) -->
+    <article class="card chat-wrapper is-hidden" id="chat-card">
+      <header class="chat-header">
+        <div>
+          <h2 class="card-title">Assistente FEMME</h2>
+          <p class="card-subtitle" style="margin:0;">Conectado à base de conhecimento dos convênios.</p>
+        </div>
+        <div class="chat-status">
+          <span class="status-indicator"></span>
+          IA disponível
+        </div>
+      </header>
+
+      <div class="chat-body">
+        <div class="chat-messages" id="chat-messages">
+          <div class="msg msg-bot">
+            <small>Assistente FEMME</small>
+            Olá, seja bem-vinda ao chat FEMME Inova! Estou aqui para auxiliar em suas dúvidas. Em que posso ajudar?
+          </div>
+        </div>
+        
+        <form class="chat-input-row" id="chat-form">
+          <input 
+            type="text" 
+            id="chat-input" 
+            class="chat-input" 
+            placeholder="Escreva sua dúvida aqui..." 
+            autocomplete="off" 
+          />
+          <button type="submit" class="btn btn-primary chat-send-btn">Enviar</button>
+        </form>
+      </div>
+    </article>
+    
+  </section>
+</div>
+
+<!-- URLs para JavaScript -->
+<script>
+  window.FEMME_URLS = {
+    faqData: "{% url 'core:faq-data' %}",
+    chatMessage: "{% url 'core:chat-message' %}"
+  };
+</script>
+{% endblock %}
+
+{% block extra_js %}
+  <script src="{% static 'js/pages/dashboard.js' %}"></script>
+{% endblock %}

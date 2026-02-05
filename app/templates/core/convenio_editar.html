@@ -1,0 +1,433 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}{{ convenio.name }} - Editar - FEMME{% endblock %}
+
+{% block extra_css %}
+  <link rel="stylesheet" href="{% static 'css/pages/convenios.css' %}?v=20260111-001">
+{% endblock %}
+
+{% block content %}
+<div class="convenios-container">
+  <!-- Header -->
+  <div class="convenios-header">
+    <div>
+      <h1>{{ convenio.name }}</h1>
+      <p class="subtitle">
+        Código: {{ convenio.code }} • 
+        Status: <span class="badge {% if convenio.active %}badge-success{% else %}badge-warning{% endif %}">
+          {% if convenio.active %}✓ Ativo{% else %}⏸ Inativo{% endif %}
+        </span>
+      </p>
+    </div>
+    <div class="header-actions">
+      <a href="{% url 'convenio_pdf' convenio.id %}" class="btn btn-secondary">
+        <span class="btn-icon">📄</span>
+        Baixar PDF
+      </a>
+      <a href="{% url 'convenios' %}" class="btn btn-secondary">
+        ← Voltar
+      </a>
+    </div>
+  </div>
+
+  <!-- Tabs -->
+  <div class="tabs">
+    <a href="?aba=dados" class="tab {% if aba == 'dados' %}active{% endif %}">
+      📋 Dados Básicos
+    </a>
+    <a href="?aba=chunks" class="tab {% if aba == 'chunks' %}active{% endif %}">
+      📄 Chunks ({{ chunks.count }})
+    </a>
+    <a href="?aba=status" class="tab {% if aba == 'status' %}active{% endif %}">
+      📊 Status
+    </a>
+  </div>
+
+  <!-- Conteúdo das Abas -->
+  
+  <!-- ABA: Dados Básicos -->
+  {% if aba == 'dados' %}
+  <div class="tab-content">
+    <div class="card">
+      <div class="card-body">
+        <form method="post" class="convenio-form">
+          {% csrf_token %}
+          <input type="hidden" name="salvar_dados" value="1">
+          
+          {% if form.non_field_errors %}
+          <div class="alert alert-error">
+            {{ form.non_field_errors }}
+          </div>
+          {% endif %}
+          
+          <div class="form-grid">
+            <!-- Nome -->
+            <div class="form-group {% if form.name.errors %}has-error{% endif %}">
+              <label for="{{ form.name.id_for_label }}" class="form-label required">
+                {{ form.name.label }}
+              </label>
+              {{ form.name }}
+              {% if form.name.errors %}
+              <div class="form-error">{{ form.name.errors.0 }}</div>
+              {% endif %}
+            </div>
+            
+            <!-- Código -->
+            <div class="form-group {% if form.code.errors %}has-error{% endif %}">
+              <label for="{{ form.code.id_for_label }}" class="form-label required">
+                {{ form.code.label }}
+              </label>
+              {{ form.code }}
+              {% if form.code.errors %}
+              <div class="form-error">{{ form.code.errors.0 }}</div>
+              {% endif %}
+            </div>
+            
+            <!-- Descrição -->
+            <div class="form-group full-width {% if form.description.errors %}has-error{% endif %}">
+              <label for="{{ form.description.id_for_label }}" class="form-label">
+                {{ form.description.label }}
+              </label>
+              {{ form.description }}
+              {% if form.description.errors %}
+              <div class="form-error">{{ form.description.errors.0 }}</div>
+              {% endif %}
+            </div>
+            
+            <!-- Email -->
+            <div class="form-group {% if form.contact_email.errors %}has-error{% endif %}">
+              <label for="{{ form.contact_email.id_for_label }}" class="form-label">
+                {{ form.contact_email.label }}
+              </label>
+              {{ form.contact_email }}
+              {% if form.contact_email.errors %}
+              <div class="form-error">{{ form.contact_email.errors.0 }}</div>
+              {% endif %}
+            </div>
+            
+            <!-- Telefone -->
+            <div class="form-group {% if form.contact_phone.errors %}has-error{% endif %}">
+              <label for="{{ form.contact_phone.id_for_label }}" class="form-label">
+                {{ form.contact_phone.label }}
+              </label>
+              {{ form.contact_phone }}
+              {% if form.contact_phone.errors %}
+              <div class="form-error">{{ form.contact_phone.errors.0 }}</div>
+              {% endif %}
+            </div>
+            
+            <!-- Portal URL -->
+            <div class="form-group {% if form.portal_url.errors %}has-error{% endif %}">
+              <label for="{{ form.portal_url.id_for_label }}" class="form-label">
+                {{ form.portal_url.label }}
+              </label>
+              {{ form.portal_url }}
+              {% if form.portal_url.errors %}
+              <div class="form-error">{{ form.portal_url.errors.0 }}</div>
+              {% endif %}
+            </div>
+            
+            <!-- Plans URL -->
+            <div class="form-group {% if form.plans_url.errors %}has-error{% endif %}">
+              <label for="{{ form.plans_url.id_for_label }}" class="form-label">
+                {{ form.plans_url.label }}
+              </label>
+              {{ form.plans_url }}
+              {% if form.plans_url.errors %}
+              <div class="form-error">{{ form.plans_url.errors.0 }}</div>
+              {% endif %}
+            </div>
+          </div>
+          
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary btn-lg">
+              <span class="btn-icon">✓</span>
+              Salvar Alterações
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+  {% endif %}
+
+  <!-- ABA: Chunks -->
+  {% if aba == 'chunks' %}
+  <div class="tab-content">
+    <!-- Ações em Massa -->
+    <div class="chunks-actions card">
+      <div class="actions-row">
+        <button id="btn-gerar-todos" class="btn btn-primary" data-convenio-id="{{ convenio.id }}">
+          <span class="btn-icon">⚡</span>
+          Gerar Todos os Embeddings
+        </button>
+        <a href="{% url 'chunk_criar' convenio.id %}" class="btn btn-secondary">
+          <span class="btn-icon">➕</span>
+          Adicionar Chunk Específico
+        </a>
+      </div>
+    </div>
+
+    <!-- Lista de Chunks (Accordion) -->
+    <div class="chunks-accordion">
+      {% for chunk in chunks %}
+      <details class="chunk-block">
+        <summary>
+          <div class="chunk-summary-left">
+            <div class="chunk-number">{{ forloop.counter }}</div>
+            <div class="chunk-info">
+              <div class="chunk-title">{{ chunk.title }}</div>
+              <div class="chunk-meta">
+                {% if chunk.template %}
+                  Template: {{ chunk.template.category }}
+                {% else %}
+                  <span class="badge badge-info">Específico</span>
+                {% endif %}
+                • 
+                {% if chunk.embedding is not None %}
+                  <span class="badge badge-success">✓ Embedding OK</span>
+                {% else %}
+                  <span class="badge badge-warning">⏳ Sem Embedding</span>
+                {% endif %}
+              </div>
+            </div>
+          </div>
+          <div class="chunk-summary-right">
+            <span class="chunk-chevron">⌄</span>
+          </div>
+        </summary>
+        
+        <div class="chunk-body">
+          <form method="post" action="{% url 'chunk_editar_inline' chunk.id %}" class="chunk-form-inline">
+            {% csrf_token %}
+            
+            <!-- Conteúdo Editável -->
+            <div class="form-group">
+              <label class="form-label">Conteúdo:</label>
+              <textarea 
+                name="content" 
+                class="ckeditor-inline" 
+                id="content_{{ chunk.id }}"
+              >{{ chunk.content|default:"" }}</textarea>
+            </div>
+            
+            <!-- Tags -->
+            <div class="form-group">
+              <label for="tags_{{ chunk.id }}" class="form-label">Tags:</label>
+              <input 
+                type="text" 
+                name="tags" 
+                id="tags_{{ chunk.id }}" 
+                value="{{ chunk.tags|default:"" }}" 
+                class="form-control"
+                placeholder="Ex: cobertura, procedimentos, documentação"
+              >
+              <small class="form-help">Separe tags com vírgulas</small>
+            </div>
+            
+            <!-- Checkbox Ativo -->
+            <div class="form-group-checkbox">
+              <label class="checkbox-label">
+                <input 
+                  type="checkbox" 
+                  name="active" 
+                  id="active_{{ chunk.id }}" 
+                  {% if chunk.active %}checked{% endif %}
+                >
+                <span>Chunk ativo (usado na busca semântica)</span>
+              </label>
+            </div>
+            
+            <!-- Info Box -->
+            <div class="info-box">
+              <div class="info-icon">ℹ️</div>
+              <div class="info-content">
+                <strong>Importante:</strong>
+                <ul>
+                  <li>Ao salvar, a data de atualização do convênio será atualizada automaticamente</li>
+                  <li>Se alterar o conteúdo, será necessário regenerar o embedding</li>
+                  <li>Chunks inativos não são usados na busca semântica</li>
+                </ul>
+              </div>
+            </div>
+            
+            <!-- Metadados -->
+            <div class="chunk-metadata">
+              <strong>Metadados:</strong>
+              <ul>
+                <li>Criado em: {{ chunk.created_at|date:"d/m/Y H:i" }}</li>
+                <li>Atualizado em: {{ chunk.updated_at|date:"d/m/Y H:i" }}</li>
+                {% if chunk.embedding_generated_at %}
+                <li>Embedding gerado em: {{ chunk.embedding_generated_at|date:"d/m/Y H:i" }}</li>
+                {% endif %}
+              </ul>
+            </div>
+            
+            <!-- Ações -->
+            <div class="chunk-actions">
+              <button type="submit" class="btn btn-sm btn-primary">
+                ✓ Salvar Alterações
+              </button>
+              {% if chunk.embedding is None %}
+              <button 
+                type="button"
+                class="btn btn-sm btn-secondary btn-gerar-embedding" 
+                data-chunk-id="{{ chunk.id }}"
+              >
+                ⚡ Gerar Embedding
+              </button>
+              {% else %}
+              <button 
+                type="button"
+                class="btn btn-sm btn-secondary btn-gerar-embedding" 
+                data-chunk-id="{{ chunk.id }}"
+              >
+                🔄 Regenerar Embedding
+              </button>
+              {% endif %}
+            </div>
+          </form>
+        </div>
+      </details>
+      {% empty %}
+      <div class="empty-state">
+        <p>Nenhum chunk encontrado.</p>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+  {% endif %}
+
+  <!-- ABA: Status -->
+  {% if aba == 'status' %}
+  <div class="tab-content">
+    <div class="status-grid">
+      <!-- Card: Resumo -->
+      <div class="card">
+        <div class="card-header">
+          <h3>📊 Resumo</h3>
+        </div>
+        <div class="card-body">
+          <div class="status-stats">
+            <div class="stat-item">
+              <div class="stat-label">Total de Chunks</div>
+              <div class="stat-value">{{ status.total_chunks }}</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-label">Com Embedding</div>
+              <div class="stat-value text-success">{{ status.chunks_com_embedding }}</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-label">Sem Embedding</div>
+              <div class="stat-value text-warning">{{ status.chunks_sem_embedding }}</div>
+            </div>
+          </div>
+          
+          <div class="progress-section">
+            <div class="progress-header">
+              <span class="progress-label">Progresso</span>
+              <span class="progress-value">{{ status.progresso_percentual }}%</span>
+            </div>
+            <div class="progress-bar">
+              <div class="progress-fill" style="width: {{ status.progresso_percentual }}%"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card: Detalhes -->
+      <div class="card">
+        <div class="card-header">
+          <h3>📋 Detalhes</h3>
+        </div>
+        <div class="card-body">
+          <div class="detail-list">
+            <div class="detail-item">
+              <span class="detail-label">Chunks do Template (1-14):</span>
+              <span class="detail-value">{{ status.chunks_template }}</span>
+            </div>
+            <div class="detail-item">
+              <span class="detail-label">Chunks Específicos:</span>
+              <span class="detail-value">{{ status.chunks_especificos }}</span>
+            </div>
+            <div class="detail-item">
+              <span class="detail-label">Última Atualização:</span>
+              <span class="detail-value">{{ status.ultima_atualizacao|date:"d/m/Y"|default:"—" }}</span>
+            </div>
+            <div class="detail-item">
+              <span class="detail-label">Status Atual:</span>
+              <span class="detail-value">
+                {% if status.ativo %}
+                  <span class="badge badge-success">✓ Ativo</span>
+                {% else %}
+                  <span class="badge badge-warning">⏸ Inativo</span>
+                {% endif %}
+              </span>
+            </div>
+            <div class="detail-item">
+              <span class="detail-label">Pode Ativar:</span>
+              <span class="detail-value">
+                {% if status.pode_ativar %}
+                  <span class="badge badge-success">✓ Sim</span>
+                {% else %}
+                  <span class="badge badge-warning">✗ Não</span>
+                {% endif %}
+              </span>
+            </div>
+          </div>
+          
+          {% if not status.pode_ativar and status.chunks_sem_embedding > 0 %}
+          <div class="alert alert-warning">
+            <strong>⚠️ Atenção:</strong> Este convênio não pode ser ativado porque ainda há {{ status.chunks_sem_embedding }} chunk{{ status.chunks_sem_embedding|pluralize }} sem embedding. Gere os embeddings na aba "Chunks" para ativar automaticamente.
+          </div>
+          {% endif %}
+          
+          {% if status.pode_ativar and not status.ativo %}
+          <div class="alert alert-success">
+            <strong>✓ Pronto!</strong> Todos os chunks têm embeddings. O convênio será ativado automaticamente.
+          </div>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+  {% endif %}
+</div>
+
+<!-- Loading Overlay -->
+<div id="loading-overlay" class="loading-overlay" style="display: none;">
+  <div class="loading-content">
+    <div class="spinner"></div>
+    <p>Gerando embeddings...</p>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+  <script src="{% static 'js/pages/convenios.js' %}?v=20260111-001"></script>
+  <script src="{% static 'ckeditor/ckeditor-init.js' %}"></script>
+  <script src="{% static 'ckeditor/ckeditor/ckeditor.js' %}"></script>
+  <script>
+    // Inicializar CKEditor para todos os campos de conteúdo inline
+    document.addEventListener('DOMContentLoaded', function() {
+      document.querySelectorAll('.ckeditor-inline').forEach(function(textarea) {
+        if (typeof CKEDITOR !== 'undefined') {
+          CKEDITOR.replace(textarea.id, {
+            height: 200,
+            toolbar: [
+              { name: 'basicstyles', items: ['Bold', 'Italic', 'Underline', 'Strike'] },
+              { name: 'paragraph', items: ['NumberedList', 'BulletedList', '-', 'Outdent', 'Indent'] },
+              { name: 'links', items: ['Link', 'Unlink'] },
+              { name: 'insert', items: ['Table', 'HorizontalRule'] },
+              { name: 'styles', items: ['Format'] },
+              { name: 'tools', items: ['Maximize'] },
+              { name: 'document', items: ['Source'] }
+            ],
+            versionCheck: false  // Desabilita o aviso de versão
+          });
+        }
+      });
+    });
+  </script>
+{% endblock %}

@@ -1,0 +1,171 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Convênios - FEMME{% endblock %}
+
+{% block extra_css %}
+  <link rel="stylesheet" href="{% static 'css/pages/convenios.css' %}?v=20260111-001">
+  <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+{% endblock %}
+
+{% block content %}
+<div class="convenios-container">
+  <!-- Header -->
+  <div class="convenios-header">
+    <div>
+      <h1>🏥 Gestão de Convênios</h1>
+      <p class="subtitle">Gerencie convênios, chunks de conhecimento e embeddings</p>
+    </div>
+    <a href="{% url 'convenio_criar' %}" class="btn btn-primary">
+      <span class="btn-icon">➕</span>
+      Novo Convênio
+    </a>
+  </div>
+
+  <!-- Filtros -->
+  <div class="convenios-filtros card">
+    <form method="get" class="filtros-form">
+      <div class="filtros-row">
+        <div class="filtro-item">
+          <label for="busca">Buscar</label>
+          <select 
+            id="busca" 
+            name="busca" 
+            class="form-control"
+            style="width: 100%;"
+          >
+            <option value="">Todos os convênios</option>
+            {% for conv in todos_convenios %}
+            <option value="{{ conv.id }}" {% if busca == conv.id|stringformat:'s' %}selected{% endif %}>
+              {{ conv.name }} ({{ conv.code }})
+            </option>
+            {% endfor %}
+          </select>
+        </div>
+        
+        <div class="filtro-item">
+          <label for="status">Status</label>
+          <select id="status" name="status" class="form-control">
+            <option value="">Todos</option>
+            <option value="ativo" {% if status == 'ativo' %}selected{% endif %}>Ativos</option>
+            <option value="inativo" {% if status == 'inativo' %}selected{% endif %}>Inativos</option>
+            <option value="sem_embeddings" {% if status == 'sem_embeddings' %}selected{% endif %}>Sem Embeddings</option>
+          </select>
+        </div>
+        
+        <div class="filtro-actions">
+          <button type="submit" class="btn btn-primary">
+            <span class="btn-icon">🔍</span>
+            Filtrar
+          </button>
+          <a href="{% url 'convenios' %}" class="btn btn-secondary">
+            Limpar
+          </a>
+        </div>
+      </div>
+      
+      <div class="filtro-info">
+        <span>Total: {{ total_convenios }} convênio{{ total_convenios|pluralize }}</span>
+      </div>
+    </form>
+  </div>
+
+  <!-- Lista de Convênios -->
+  <div class="convenios-grid">
+    {% for convenio in page_obj %}
+    <div class="convenio-card">
+      <div class="card-header">
+        <div class="card-title-row">
+          <h3>{{ convenio.name }}</h3>
+          <span class="badge {% if convenio.active %}badge-success{% else %}badge-warning{% endif %}">
+            {% if convenio.active %}✓ Ativo{% else %}⏸ Inativo{% endif %}
+          </span>
+        </div>
+        <p class="card-code">Código: {{ convenio.code }}</p>
+      </div>
+      
+      <div class="card-body">
+        <!-- Progresso de Embeddings -->
+        <div class="progress-section">
+          <div class="progress-header">
+            <span class="progress-label">Embeddings</span>
+            <span class="progress-value">{{ convenio.chunks_com_embedding }}/{{ convenio.total_chunks_ativos }}</span>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill" style="width: {{ convenio.progresso }}%"></div>
+          </div>
+          <span class="progress-percent">{{ convenio.progresso }}%</span>
+        </div>
+        
+        <!-- Metadados -->
+        <div class="card-meta">
+          <div class="meta-item">
+            <span class="meta-icon">📄</span>
+            <span>{{ convenio.total_chunks_ativos }} chunk{{ convenio.total_chunks_ativos|pluralize }}</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-icon">📅</span>
+            <span>{{ convenio.knowledge_base_updated_at|date:"d/m/Y"|default:"—" }}</span>
+          </div>
+        </div>
+      </div>
+      
+      <div class="card-footer">
+        <a href="{% url 'convenio_editar' convenio.id %}" class="btn btn-sm btn-primary">
+          Editar
+        </a>
+        <a href="{% url 'convenio_pdf' convenio.id %}" class="btn btn-sm btn-secondary">
+          📄 PDF
+        </a>
+      </div>
+    </div>
+    {% empty %}
+    <div class="empty-state">
+      <div class="empty-icon">🏥</div>
+      <h3>Nenhum convênio encontrado</h3>
+      <p>{% if busca or status %}Tente ajustar os filtros ou{% endif %} crie um novo convênio para começar.</p>
+      <a href="{% url 'convenio_criar' %}" class="btn btn-primary">
+        <span class="btn-icon">➕</span>
+        Criar Primeiro Convênio
+      </a>
+    </div>
+    {% endfor %}
+  </div>
+
+  <!-- Paginação -->
+  {% if page_obj.has_other_pages %}
+  <div class="pagination">
+    {% if page_obj.has_previous %}
+      <a href="?page=1{% if busca %}&busca={{ busca }}{% endif %}{% if status %}&status={{ status }}{% endif %}" class="pagination-link">« Primeira</a>
+      <a href="?page={{ page_obj.previous_page_number }}{% if busca %}&busca={{ busca }}{% endif %}{% if status %}&status={{ status }}{% endif %}" class="pagination-link">‹ Anterior</a>
+    {% endif %}
+    
+    <span class="pagination-current">
+      Página {{ page_obj.number }} de {{ page_obj.paginator.num_pages }}
+    </span>
+    
+    {% if page_obj.has_next %}
+      <a href="?page={{ page_obj.next_page_number }}{% if busca %}&busca={{ busca }}{% endif %}{% if status %}&status={{ status }}{% endif %}" class="pagination-link">Próxima ›</a>
+      <a href="?page={{ page_obj.paginator.num_pages }}{% if busca %}&busca={{ busca }}{% endif %}{% if status %}&status={{ status }}{% endif %}" class="pagination-link">Última »</a>
+    {% endif %}
+  </div>
+  {% endif %}
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+<script>
+$(document).ready(function() {
+  $('#busca').select2({
+    placeholder: 'Digite para buscar...',
+    allowClear: true,
+    language: {
+      noResults: function() {
+        return "Nenhum convênio encontrado";
+      }
+    }
+  });
+});
+</script>
+{% endblock %}

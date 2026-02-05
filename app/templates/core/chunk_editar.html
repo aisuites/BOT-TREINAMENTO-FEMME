@@ -1,0 +1,112 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Editar Chunk - {{ convenio.name }} - FEMME{% endblock %}
+
+{% block extra_css %}
+  <link rel="stylesheet" href="{% static 'css/pages/convenios.css' %}?v=20260111-001">
+{% endblock %}
+
+{% block content %}
+<div class="convenios-container">
+  <!-- Header -->
+  <div class="convenios-header">
+    <div>
+      <h1>✏️ Editar Chunk</h1>
+      <p class="subtitle">{{ convenio.name }} • {{ chunk.title }}</p>
+    </div>
+    <a href="{% url 'convenio_editar' convenio.id %}?aba=chunks" class="btn btn-secondary">
+      ← Voltar
+    </a>
+  </div>
+
+  <!-- Formulário -->
+  <div class="card form-card">
+    <div class="card-body">
+      <form method="post" class="chunk-form">
+        {% csrf_token %}
+        
+        {% if form.non_field_errors %}
+        <div class="alert alert-error">
+          {{ form.non_field_errors }}
+        </div>
+        {% endif %}
+        
+        <!-- Título -->
+        <div class="form-group {% if form.title.errors %}has-error{% endif %}">
+          <label for="{{ form.title.id_for_label }}" class="form-label required">
+            {{ form.title.label }}
+          </label>
+          {{ form.title }}
+          {% if form.title.errors %}
+          <div class="form-error">{{ form.title.errors.0 }}</div>
+          {% endif %}
+        </div>
+        
+        <!-- Conteúdo -->
+        <div class="form-group {% if form.content.errors %}has-error{% endif %}">
+          <label for="{{ form.content.id_for_label }}" class="form-label">
+            {{ form.content.label }}
+          </label>
+          {{ form.content }}
+          {% if form.content.help_text %}
+          <small class="form-help">{{ form.content.help_text }}</small>
+          {% endif %}
+          {% if form.content.errors %}
+          <div class="form-error">{{ form.content.errors.0 }}</div>
+          {% endif %}
+        </div>
+        
+        <!-- Tags -->
+        <div class="form-group {% if form.tags.errors %}has-error{% endif %}">
+          <label for="{{ form.tags.id_for_label }}" class="form-label">
+            {{ form.tags.label }}
+          </label>
+          {{ form.tags }}
+          {% if form.tags.help_text %}
+          <small class="form-help">{{ form.tags.help_text }}</small>
+          {% endif %}
+          {% if form.tags.errors %}
+          <div class="form-error">{{ form.tags.errors.0 }}</div>
+          {% endif %}
+        </div>
+        
+        <!-- Ativo -->
+        <div class="form-group-checkbox">
+          <label class="checkbox-label">
+            {{ form.active }}
+            <span>{{ form.active.label }}</span>
+          </label>
+          {% if form.active.help_text %}
+          <small class="form-help">{{ form.active.help_text }}</small>
+          {% endif %}
+        </div>
+        
+        <!-- Info -->
+        <div class="info-box">
+          <div class="info-icon">ℹ️</div>
+          <div class="info-content">
+            <strong>Importante:</strong>
+            <ul>
+              <li>Ao salvar, a data de atualização do convênio será atualizada automaticamente</li>
+              <li>Se alterar o conteúdo, será necessário regenerar o embedding</li>
+              <li>Chunks inativos não são usados na busca semântica</li>
+            </ul>
+          </div>
+        </div>
+        
+        <!-- Botões -->
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary btn-lg">
+            <span class="btn-icon">✓</span>
+            Salvar Alterações
+          </button>
+          <a href="{% url 'convenio_editar' convenio.id %}?aba=chunks" class="btn btn-secondary btn-lg">
+            Cancelar
+          </a>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,135 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Login - FEMME Integra{% endblock %}
+
+{% block extra_css %}
+  <link rel="stylesheet" href="{% static 'css/pages/login.css' %}">
+{% endblock %}
+
+{% block body_class %}login-page{% endblock %}
+
+{% block content %}
+<div class="login-shell">
+  <!-- Hero Section (Lado Esquerdo) -->
+  <section class="hero">
+    <div class="hero-logo">
+      <div class="brand-logo-login" aria-hidden="true"></div>
+      <div class="brand-text-login">
+        <div class="brand-name-login">FEMME</div>
+        <div class="brand-subtitle-login">Laboratório da Mulher · Amor por ela</div>
+      </div>
+    </div>
+    
+    <div class="hero-pill">
+      <div class="hero-pill-badge">❤</div>
+      <div>
+        Central interna de dúvidas<br>
+        <span class="hero-tagline">Cuidado também com quem cuida.</span>
+      </div>
+    </div>
+    
+    <h1 class="hero-title">
+      Informação segura,<br>
+      <span class="hero-highlight">para acolher melhor cada paciente.</span>
+    </h1>
+    
+    <p class="hero-text">
+      Acesse a central inteligente do FEMME para consultar regras de convênios,
+      procedimentos e orientações internas. Tudo alinhado às diretrizes oficiais
+      do laboratório, em um só lugar.
+    </p>
+  </section>
+
+  <!-- Login Card (Lado Direito) -->
+  <section class="login-card" aria-label="Acesso à central FEMME">
+    <header class="login-header">
+      <h2 class="login-title">Entrar na Central FEMME</h2>
+      <p class="login-subtitle">
+        Use seu usuário interno para acessar a central de dúvidas e o assistente de IA.
+      </p>
+    </header>
+
+    <form method="post" action="{% url 'core:login' %}">
+      {% csrf_token %}
+      
+      <!-- Mensagens de Erro -->
+      {% if form.errors or error %}
+        <div class="error-box">
+          {% if error %}
+            {{ error }}
+          {% elif form.non_field_errors %}
+            {{ form.non_field_errors.0 }}
+          {% else %}
+            Usuário ou senha incorretos. Tente novamente.
+          {% endif %}
+        </div>
+      {% endif %}
+      
+      <!-- Campo Usuário -->
+      <div class="field-group">
+        <label for="username" class="field-label">Usuário</label>
+        <input 
+          type="text" 
+          id="username" 
+          name="username" 
+          class="field-input" 
+          placeholder="seu.usuario@femme.com.br" 
+          autocomplete="username" 
+          required 
+          value="{{ form.username.value|default:'' }}"
+        />
+      </div>
+      
+      <!-- Campo Senha -->
+      <div class="field-group">
+        <label for="password" class="field-label">Senha</label>
+        <div class="password-wrapper">
+          <input 
+            type="password" 
+            id="password" 
+            name="password" 
+            class="field-input" 
+            placeholder="Digite sua senha" 
+            autocomplete="current-password" 
+            required 
+          />
+          <button 
+            type="button" 
+            class="toggle-password" 
+            aria-label="Mostrar senha"
+            title="Mostrar/ocultar senha"
+          >
+            <span class="eye" aria-hidden="true"></span>
+          </button>
+        </div>
+      </div>
+      
+      <!-- Opções de Login -->
+      <div class="login-row">
+        <label class="checkbox">
+          <input type="checkbox" name="remember" />
+          <span>Permanecer conectado</span>
+        </label>
+        <a href="#" class="link" title="Recuperar senha">Esqueci minha senha</a>
+      </div>
+      
+      <!-- Botão de Submit -->
+      <button type="submit" class="btn btn-primary w-full">
+        <span class="btn-icon">→</span>
+        Acessar central
+      </button>
+      
+      <!-- Footer do Card -->
+      <p class="login-footer-text">
+        Ambiente de uso interno do FEMME.<br>
+        <strong>Em caso de dúvidas sobre o acesso, contate o TI.</strong>
+      </p>
+    </form>
+  </section>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+  <script src="{% static 'js/pages/login.js' %}"></script>
+{% endblock %}

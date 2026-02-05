@@ -1,0 +1,609 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>FEMME - Central de Dúvidas</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --femme-purple: #58236d;
+      --femme-purple-soft: #b8a1c6;
+      --femme-bg: #fefefe;
+      --femme-text: #333333;
+      --femme-border: #e7e3ee;
+      --femme-shadow: 0 10px 30px rgba(88, 35, 109, 0.08);
+      --radius-lg: 16px;
+      --radius-pill: 999px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Quicksand", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--femme-bg);
+      color: var(--femme-text);
+      line-height: 1.5;
+    }
+    a { color: inherit; text-decoration: none; }
+    .app-shell { min-height: 100vh; display: flex; flex-direction: column; }
+    header {
+      border-bottom: 1px solid var(--femme-border);
+      background-color: #ffffff;
+      position: sticky;
+      top: 0; z-index: 10;
+    }
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-logo {
+      width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--femme-white);
+    font-weight: 700;
+    font-size: 18px;
+    box-shadow: var(--shadow-subtle);
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 20%, rgb(255, 183, 201) 0px, rgb(122, 61, 138) 45%, rgb(76, 31, 99) 100%);
+    }
+    .brand-logo::after {
+      width: 36px; height: 36px; border-radius: 50%;
+      background: radial-gradient(circle at 30% 20%, rgb(255, 183, 201) 0px, rgb(122, 61, 138) 45%, rgb(76, 31, 99) 100%);
+      position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+    }
+    .brand-name { font-weight: 700; font-size: 1.1rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--femme-purple); }
+    .brand-subtitle { font-size: 0.8rem; color: #7a7a7a; }
+    .header-menu {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      flex: 1;
+    }
+    .dropdown { position: relative; }
+    .dropdown-toggle {
+      border: none;
+      border-radius: 999px;
+      padding: 9px 20px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--femme-purple);
+      color: #ffffff;
+      box-shadow: 0 6px 16px rgba(88, 35, 109, 0.25);
+    }
+    .dropdown-toggle::after {
+      content: "▾";
+      font-size: 0.75rem;
+    }
+    .dropdown-menu {
+      position: absolute;
+      top: 110%;
+      right: 0;
+      min-width: 230px;
+      background-color: #ffffff;
+      border-radius: 14px;
+      padding: 6px 0;
+      border: 1px solid rgba(184, 161, 198, 0.45);
+      display: none;
+      box-shadow: 0 15px 40px rgba(23, 4, 33, 0.18);
+    }
+    .dropdown-menu.open { display: block; }
+    .dropdown-menu ul { list-style: none; }
+    .dropdown-menu li { border-bottom: 1px solid rgba(231, 227, 238, 0.7); }
+    .dropdown-menu li:last-child { border-bottom: none; }
+    .dropdown-menu a {
+      display: block;
+      padding: 9px 16px;
+      font-size: 0.9rem;
+      color: var(--femme-text);
+      transition: background-color 0.15s ease;
+    }
+    .dropdown-menu a:hover { background-color: rgba(88,35,109,0.06); }
+    .user-menu { display: flex; align-items: center; gap: 10px; }
+    .user-avatar {
+      width: 36px; height: 36px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--femme-purple-soft), var(--femme-purple));
+      display: flex; align-items: center; justify-content: center;
+      color: #ffffff; font-weight: 600; font-size: 0.9rem;
+      box-shadow: 0 4px 10px rgba(88, 35, 109, 0.25);
+    }
+    main { flex: 1; }
+    .page {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 24px 20px 40px;
+      position: relative;
+    }
+    .page::before {
+      content: "";
+      position: fixed;
+      right: -120px;
+      top: 120px;
+      width: 360px;
+      height: 360px;
+      background: radial-gradient(circle at 10% 10%, rgba(184, 161, 198, 0.35), transparent 60%);
+      opacity: 0.8;
+      z-index: -1;
+    }
+    .page::after {
+      content: "";
+      position: fixed;
+      left: -160px;
+      bottom: -40px;
+      width: 420px;
+      height: 260px;
+      background: radial-gradient(circle at 30% 30%, rgba(88, 35, 109, 0.12), transparent 65%);
+      opacity: 0.9;
+      z-index: -1;
+    }
+    .page-title { font-size: 2rem; font-weight: 700; color: var(--femme-purple); margin-bottom: 6px; }
+    .page-subtitle { font-size: 0.98rem; color: #666; max-width: 540px; }
+    .layout-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.2fr); gap: 24px; }
+    @media (max-width: 900px) { .layout-grid { grid-template-columns: minmax(0, 1fr); } }
+    .card {
+      background-color: #ffffff;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--femme-shadow);
+      padding: 20px 22px;
+      border: 1px solid rgba(184, 161, 198, 0.25);
+    }
+    .is-hidden { display: none !important; }
+    .card-header { margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .card-title { font-size: 1.1rem; font-weight: 600; color: var(--femme-purple); }
+    .card-subtitle { font-size: 0.9rem; color: #777; }
+    .filters { display: flex; flex-direction: column; gap: 14px; margin-bottom: 18px; }
+    .field-group { display: flex; flex-direction: column; gap: 6px; }
+    .field-label { font-size: 0.86rem; font-weight: 600; color: #555; }
+    select, .field-input {
+      border-radius: 10px; border: 1px solid var(--femme-border);
+      padding: 9px 11px; font-size: 0.92rem; font-family: inherit;
+      outline: none; background-color: #fcfbff;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    select:focus, .field-input:focus { border-color: var(--femme-purple-soft); box-shadow: 0 0 0 2px rgba(184, 161, 198, 0.35); background-color: #ffffff; }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+    .faq-wrapper { display: flex; flex-direction: column; gap: 12px; }
+    .faq-list { display: flex; flex-direction: column; gap: 8px; }
+    .faq-item { border: 1px solid rgba(184, 161, 198, 0.35); border-radius: 12px; overflow: hidden; }
+    .faq-question { width: 100%; text-align: left; background: rgba(88,35,109,0.06); border: none; padding: 10px 14px; font-weight: 600; color: var(--femme-purple); cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
+    .faq-answer { max-height: 0; overflow: hidden; transition: max-height 0.2s ease; padding: 0 14px; }
+    .faq-answer.open { padding: 10px 14px; }
+    .faq-answer p { font-size: 0.9rem; color: #555; }
+    .btn {
+      border: none; border-radius: var(--radius-pill); padding: 9px 18px;
+      font-size: 0.9rem; font-weight: 600; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 8px;
+      transition: transform 0.08s ease, box-shadow 0.12s ease, background-color 0.12s ease;
+    }
+    .btn-primary { background: var(--femme-purple); color: #ffffff; box-shadow: 0 6px 16px rgba(88, 35, 109, 0.25); }
+    .btn-secondary { background: #ffffff; color: var(--femme-purple); border: 1px solid var(--femme-purple-soft); }
+    .badge-soft { border-radius: var(--radius-pill); padding: 3px 10px; font-size: 0.75rem; font-weight: 600; background: rgba(184, 161, 198, 0.15); color: var(--femme-purple); }
+    .chat-wrapper { display: flex; flex-direction: column; }
+    @media (max-width: 600px) { .chat-wrapper { height: auto; } }
+    .chat-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 10px; }
+    .chat-body {
+      border-radius: 14px;
+      background: linear-gradient(135deg, rgba(184, 161, 198, 0.12), rgba(254, 254, 254, 0.95));
+      padding: 12px 12px 10px;
+      display: flex; flex-direction: column; gap: 8px;
+      border: 1px solid rgba(184, 161, 198, 0.25);
+      height: 360px;
+    }
+    @media (max-width: 600px) { .chat-body { height: 320px; } }
+    .chat-messages { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; padding-right: 6px; }
+    .msg { max-width: 80%; padding: 8px 11px; border-radius: 14px; font-size: 0.9rem; box-shadow: 0 2px 5px rgba(26, 10, 32, 0.08); }
+    .msg-user { align-self: flex-end; background: #ffffff; border-bottom-right-radius: 4px; }
+    .msg-bot { align-self: flex-start; background: #58236d; color: #ffffff; border-bottom-left-radius: 4px; }
+    .chat-input-row { display: flex; gap: 8px; margin-top: 10px; }
+    .chat-input { flex: 1; border-radius: 999px; border: 1px solid var(--femme-border); padding: 8px 14px; font-size: 0.9rem; }
+    footer { text-align: center; padding: 12px; font-size: 0.8rem; color: #999; }
+  </style>
+</head>
+<body>
+<div class="app-shell">
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-logo">F</div>
+        <div>
+          <div class="brand-name">FEMME</div>
+          <div class="brand-subtitle">Laboratório da Mulher · Amor por ela</div>
+        </div>
+      </div>
+      <nav class="header-menu" aria-label="Atalhos operacionais">
+        <div class="dropdown">
+          <button type="button" class="dropdown-toggle" id="menuFemmeInova">
+            Informações Operacionais
+          </button>
+          <div class="dropdown-menu" aria-labelledby="menuFemmeInova">
+            <ul>
+              <li><a href="{% url 'ui:planos-ativos' %}">Planos Ativos</a></li>
+              <li><a href="#">Campanhas Ativas</a></li>
+              <li><a href="#">Vídeo Treinamento</a></li>
+              <li><a href="#">Tabela Exames Ginecológicos</a></li>
+            </ul>
+          </div>
+        </div>
+      </nav>
+      <div class="user-menu">
+        <div class="user-greeting">
+          <div class="user-name">Olá, {{ request.user.first_name|default:"Colaborador" }}</div>
+          <div style="font-size:0.8rem;">Central de dúvidas interna</div>
+        </div>
+        <div class="user-avatar" aria-hidden="true">{{ request.user.first_name|default:"C"|slice:":1" }}</div>
+        <a href="{% url 'ui:logout' %}" class="btn btn-secondary" style="padding:6px 14px; font-size:0.8rem;">Sair</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="page">
+      <section class="page-header">
+        <h1 class="page-title">Central Inteligente FEMME</h1>
+        <p class="page-subtitle">
+          Tire dúvidas sobre convênios, procedimentos e rotinas internas com rapidez e segurança.
+          O assistente de IA responde apenas com informações oficiais do FEMME.
+        </p>
+      </section>
+
+      <section class="layout-grid">
+        <article class="card">
+          <header class="card-header">
+            <div>
+              <h2 class="card-title">Configurar consulta</h2>
+              <p class="card-subtitle">Selecione o contexto antes de iniciar a conversa.</p>
+            </div>
+            <span class="badge-soft">Uso interno</span>
+          </header>
+
+          <div class="filters">
+            <div class="field-group">
+              <label for="area" class="field-label">Área de atuação</label>
+              <select id="area" name="area">
+                <option value="">Selecione uma área</option>
+                {% for area in areas %}
+                  <option value="{{ area.id }}">{{ area.name }}</option>
+                {% endfor %}
+              </select>
+            </div>
+            <div class="field-group">
+              <label for="convenio" class="field-label">Convênio</label>
+              <select id="convenio" name="convenio">
+                <option value="">Selecione o convênio</option>
+                {% for convenio in convenios %}
+                  <option value="{{ convenio.id }}">{{ convenio.name }}</option>
+                {% endfor %}
+              </select>
+            </div>
+          </div>
+
+          <div id="selection-alert" class="error-box is-hidden"></div>
+
+          <div class="actions">
+            <button type="button" class="btn btn-secondary" id="btn-faq">
+              <span class="btn-icon">?</span>
+              Ver perguntas frequentes
+            </button>
+            <button type="button" class="btn btn-primary" id="btn-chat-toggle">
+              <span class="btn-icon">IA</span>
+              Perguntar ao assistente
+            </button>
+          </div>
+
+          <p class="card-subtitle">
+            O assistente responde apenas com base na base de conhecimento revisada pelo FEMME.
+            Em casos duvidosos ou fora da base, encaminhe ao setor responsável.
+          </p>
+        </article>
+
+        <article class="card faq-wrapper is-hidden" id="faq-card">
+          <header class="chat-header">
+            <div>
+              <h2 class="card-title">Perguntas frequentes</h2>
+              <p class="card-subtitle" style="margin:0;">FAQ oficial do convênio selecionado.</p>
+            </div>
+          </header>
+          <div class="faq-list" id="faq-list">
+            <p class="card-subtitle">Selecione um convênio e clique em "Ver perguntas frequentes".</p>
+          </div>
+        </article>
+
+        <article class="card chat-wrapper is-hidden" id="chat-card">
+          <header class="chat-header">
+            <div>
+              <h2 class="card-title">Assistente FEMME</h2>
+              <p class="card-subtitle" style="margin:0;">Conectado à base de conhecimento dos convênios.</p>
+            </div>
+            <div class="chat-status">
+              <span style="width:8px;height:8px;border-radius:50%;background:linear-gradient(135deg, #4ec58d, #2b8f64);box-shadow:0 0 0 4px rgba(78,197,141,0.2);"></span>
+              IA disponível
+            </div>
+          </header>
+
+          <div class="chat-body">
+            <div class="chat-messages" id="chat-messages">
+              <div class="msg msg-bot">
+                <small>Assistente FEMME</small>
+                Olá, seja bem-vinda ao chat FEMME Inova! Estou aqui para auxiliar em suas dúvidas. Em que posso ajudar?
+              </div>
+            </div>
+            <form class="chat-input-row" id="chat-form">
+              <input type="text" id="chat-input" class="chat-input" placeholder="Escreva sua dúvida aqui..." autocomplete="off" />
+              <button type="submit" class="btn btn-primary chat-send-btn">Enviar</button>
+            </form>
+          </div>
+        </article>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    FEMME – Laboratório da Mulher · Amor por ela · Uso interno
+  </footer>
+</div>
+<script>
+  // Dropdown header button
+  const dropdownToggle = document.getElementById("menuFemmeInova");
+  const dropdownMenu = document.querySelector(".dropdown-menu");
+
+  if (dropdownToggle && dropdownMenu) {
+    dropdownToggle.addEventListener("click", (event) => {
+      event.stopPropagation();
+      dropdownMenu.classList.toggle("open");
+    });
+
+    document.addEventListener("click", (event) => {
+      const isInside = dropdownToggle.contains(event.target) || dropdownMenu.contains(event.target);
+      if (!isInside) {
+        dropdownMenu.classList.remove("open");
+      }
+    });
+  }
+
+  const chatCard = document.getElementById("chat-card");
+  const chatToggleBtn = document.getElementById("btn-chat-toggle");
+  const faqCard = document.getElementById("faq-card");
+  const faqList = document.getElementById("faq-list");
+  const areaSelect = document.getElementById("area");
+  const convenioSelect = document.getElementById("convenio");
+  const alertBox = document.getElementById("selection-alert");
+  const messages = document.getElementById("chat-messages");
+  const greetingTemplate = `
+    <div class="msg msg-bot">
+      <small>Assistente FEMME</small>
+      Olá, seja bem-vinda ao chat FEMME Inova! Estou aqui para auxiliar em suas dúvidas. Em que posso ajudar?
+    </div>
+  `;
+
+  function showAlert(message) {
+    alertBox.textContent = message;
+    alertBox.classList.remove('is-hidden');
+  }
+
+  function clearAlert() {
+    alertBox.classList.add('is-hidden');
+    alertBox.textContent = '';
+  }
+
+  function hasAreaOptions() {
+    if (!areaSelect) return false;
+    return Array.from(areaSelect.options || []).some((opt) => opt.value);
+  }
+
+  function getSelections({ silent = false } = {}) {
+    const missing = [];
+    if (!convenioSelect.value) missing.push('Convênio');
+    if (missing.length) {
+      if (!silent) {
+        showAlert(`Selecione: ${missing.join(' e ')}.`);
+      }
+      return null;
+    }
+    clearAlert();
+    return {
+      area: areaSelect.value || null,
+      convenio: convenioSelect.value,
+    };
+  }
+
+  function isVisible(card) {
+    return card && !card.classList.contains('is-hidden');
+  }
+
+  function showOnlyCard(cardToShow, cardToHide) {
+    if (cardToShow?.classList.contains('is-hidden')) {
+      cardToShow.classList.remove('is-hidden');
+      cardToShow.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+    cardToHide?.classList.add('is-hidden');
+  }
+
+  async function loadFaq(selections) {
+    faqList.innerHTML = '<p class="card-subtitle">Carregando perguntas...</p>';
+    try {
+      const params = new URLSearchParams({
+        convenio: selections.convenio,
+      });
+      const response = await fetch(`{% url 'ui:faq-data' %}?${params.toString()}`, {
+        credentials: 'same-origin',
+      });
+      const data = await response.json();
+      if (!response.ok) {
+        faqList.innerHTML = `<p class="error-box">${data.error || 'Não foi possível carregar as perguntas.'}</p>`;
+        return;
+      }
+      if (!data.faqs.length) {
+        faqList.innerHTML = '<p class="card-subtitle">Ainda não há perguntas frequentes cadastradas para este convênio.</p>';
+        return;
+      }
+      faqList.innerHTML = '';
+      data.faqs.forEach((faq) => {
+        const item = document.createElement('div');
+        item.className = 'faq-item';
+        const questionBtn = document.createElement('button');
+        questionBtn.className = 'faq-question';
+        questionBtn.type = 'button';
+        questionBtn.innerHTML = `<span>${faq.question}</span><span>+</span>`;
+        const answer = document.createElement('div');
+        answer.className = 'faq-answer';
+        answer.innerHTML = faq.answer;  // CKEditor já gera HTML formatado
+        questionBtn.addEventListener('click', () => {
+          const isOpen = answer.classList.toggle('open');
+          questionBtn.querySelector('span:last-child').textContent = isOpen ? '−' : '+';
+          answer.style.maxHeight = isOpen ? `${answer.scrollHeight}px` : '0';
+        });
+        item.appendChild(questionBtn);
+        item.appendChild(answer);
+        faqList.appendChild(item);
+      });
+    } catch (error) {
+      faqList.innerHTML = '<p class="error-box">Erro ao carregar perguntas. Tente novamente.</p>';
+      console.error(error);
+    }
+  }
+
+  function resetChat() {
+    messages.innerHTML = greetingTemplate;
+  }
+
+  chatToggleBtn?.addEventListener('click', () => {
+    const selections = getSelections();
+    if (!selections) return;
+    showOnlyCard(chatCard, faqCard);
+  });
+
+  document.getElementById('btn-faq')?.addEventListener('click', async () => {
+    const selections = getSelections();
+    if (!selections) return;
+    showOnlyCard(faqCard, chatCard);
+    loadFaq(selections);
+  });
+
+  convenioSelect?.addEventListener('change', () => {
+    const selections = getSelections({ silent: true });
+    if (isVisible(faqCard) && selections) {
+      loadFaq(selections);
+    }
+    if (isVisible(chatCard)) {
+      resetChat();
+      setSessionId(null);
+    }
+  });
+
+  const form = document.getElementById("chat-form");
+  const input = document.getElementById("chat-input");
+  const SESSION_KEY = 'femme_chat_session_id';
+  let currentSessionId = localStorage.getItem(SESSION_KEY);
+
+  function setSessionId(id) {
+    currentSessionId = id;
+    if (id) {
+      localStorage.setItem(SESSION_KEY, id);
+    } else {
+      localStorage.removeItem(SESSION_KEY);
+    }
+  }
+
+  form?.addEventListener("submit", async function (e) {
+    e.preventDefault();
+    const text = input.value.trim();
+    if (!text) return;
+
+    const selections = getSelections({ silent: true });
+    if (!selections) {
+      showAlert('Selecione um convênio antes de enviar mensagens.');
+      return;
+    }
+
+    // Mostrar mensagem do usuário
+    const userMsg = document.createElement("div");
+    userMsg.className = "msg msg-user";
+    userMsg.textContent = text;
+    messages.appendChild(userMsg);
+    input.value = "";
+    messages.scrollTop = messages.scrollHeight;
+
+    // Mostrar indicador de digitação
+    const typingIndicator = document.createElement("div");
+    typingIndicator.className = "msg msg-bot";
+    typingIndicator.innerHTML = "<small>Assistente FEMME</small>Digitando...";
+    typingIndicator.id = "typing-indicator";
+    messages.appendChild(typingIndicator);
+    messages.scrollTop = messages.scrollHeight;
+
+    // Desabilitar input durante processamento
+    input.disabled = true;
+
+    try {
+      const formData = new FormData();
+      formData.append('message', text);
+      formData.append('convenio_id', selections.convenio);
+      if (currentSessionId) {
+        formData.append('session_id', currentSessionId);
+      }
+
+      const response = await fetch("{% url 'ui:chat-message' %}", {
+        method: 'POST',
+        body: formData,
+        credentials: 'same-origin',
+        headers: {
+          'X-CSRFToken': '{{ csrf_token }}'
+        }
+      });
+
+      const data = await response.json();
+
+      // Remover indicador de digitação
+      document.getElementById('typing-indicator')?.remove();
+
+      if (response.ok && data.success) {
+        // Salvar session_id para próximas mensagens
+        if (data.session_id) {
+          setSessionId(data.session_id);
+        }
+
+        // Mostrar resposta do assistente
+        const botMsg = document.createElement("div");
+        botMsg.className = "msg msg-bot";
+        const formatted = data.message.replace(/\n/g, '<br>');
+        botMsg.innerHTML = `<small>Assistente FEMME</small>${formatted}`;
+        messages.appendChild(botMsg);
+      } else {
+        // Mostrar erro
+        const errorMsg = document.createElement("div");
+        errorMsg.className = "msg msg-bot";
+        errorMsg.style.backgroundColor = "#f8d7da";
+        errorMsg.style.color = "#721c24";
+        errorMsg.innerHTML = `<small>Erro</small>${data.error || 'Não foi possível processar sua mensagem.'}`;
+        messages.appendChild(errorMsg);
+      }
+    } catch (error) {
+      document.getElementById('typing-indicator')?.remove();
+      const errorMsg = document.createElement("div");
+      errorMsg.className = "msg msg-bot";
+      errorMsg.style.backgroundColor = "#f8d7da";
+      errorMsg.style.color = "#721c24";
+      errorMsg.innerHTML = "<small>Erro</small>Erro de conexão. Tente novamente.";
+      messages.appendChild(errorMsg);
+      console.error('Erro ao enviar mensagem:', error);
+    } finally {
+      input.disabled = false;
+      input.focus();
+      messages.scrollTop = messages.scrollHeight;
+    }
+  });
+</script>
+</body>
+</html>

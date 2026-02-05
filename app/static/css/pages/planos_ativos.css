@@ -1,0 +1,151 @@
+/**
+ * PLANOS ATIVOS - Estilos Específicos
+ * 
+ * Componentes customizados para a página de Planos Ativos.
+ * Usa ao máximo as variáveis CSS e componentes do base.css e components.css.
+ */
+
+/* ========================================
+   GRID DE FILTROS
+   ======================================== */
+
+.filters-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--spacing-4);
+  margin-bottom: var(--spacing-3);
+}
+
+@media (max-width: 768px) {
+  .filters-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ========================================
+   TABELA DE PLANOS
+   ======================================== */
+
+.planos-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: var(--spacing-4);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  font-size: var(--font-size-base);
+  box-shadow: var(--shadow-sm);
+}
+
+.planos-table thead {
+  background: #f7f4fb;
+}
+
+.planos-table th,
+.planos-table td {
+  border: 1px solid #eee7f4;
+  padding: 8px 10px;
+  text-align: left;
+}
+
+.planos-table th {
+  font-weight: var(--font-weight-semibold);
+  color: #5c4a6a;
+  font-size: var(--font-size-sm);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.planos-table tbody tr:nth-child(even) {
+  background: var(--femme-bg-alt);
+}
+
+.planos-table tbody tr:hover {
+  background: rgba(184, 161, 198, 0.08);
+  transition: background-color var(--transition-base);
+}
+
+.planos-table tbody td {
+  color: var(--femme-text);
+}
+
+/* Responsividade da tabela */
+@media (max-width: 640px) {
+  .planos-table {
+    font-size: var(--font-size-sm);
+  }
+  
+  .planos-table th,
+  .planos-table td {
+    padding: 6px 8px;
+  }
+}
+
+/* ========================================
+   PAGINAÇÃO
+   ======================================== */
+
+.pagination-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: var(--spacing-3);
+  gap: var(--spacing-2);
+  font-size: var(--font-size-sm);
+  color: var(--femme-text-light);
+}
+
+.pagination-controls.is-hidden {
+  display: none;
+}
+
+.pagination-info {
+  font-weight: var(--font-weight-medium);
+}
+
+/* ========================================
+   ESTADOS DE LOADING
+   ======================================== */
+
+#loading-msg {
+  margin-top: var(--spacing-3);
+  font-style: italic;
+  color: var(--femme-text-lighter);
+}
+
+#loading-msg.is-hidden {
+  display: none;
+}
+
+/* ========================================
+   CONTAINER DE RESULTADOS
+   ======================================== */
+
+#results-container {
+  margin-top: var(--spacing-4);
+}
+
+#results-container.is-hidden {
+  display: none;
+}
+
+/* Mensagem de "nenhum resultado" */
+.no-results {
+  text-align: center;
+  padding: var(--spacing-8);
+  color: var(--femme-text-muted);
+  font-style: italic;
+}
+
+/* ========================================
+   HELPER TEXT
+   ======================================== */
+
+.helper-text {
+  font-size: var(--font-size-sm);
+  color: var(--femme-text-lighter);
+  margin-top: var(--spacing-1);
+}
+
+.helper-text strong {
+  color: var(--femme-purple);
+}
