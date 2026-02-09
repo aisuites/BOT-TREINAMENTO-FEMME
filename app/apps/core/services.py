@@ -267,6 +267,11 @@ class ChatService:
                         user=user,
                         is_active=True
                     )
+                    # Atualizar área se fornecida e diferente
+                    if area_id and session.area_id != area_id:
+                        session.area_id = area_id
+                        session.save(update_fields=['area_id'])
+                        logger.info(f"Área da sessão {session.id} atualizada para {area_id}")
                 except ChatSession.DoesNotExist:
                     session = ChatSession.objects.create(
                         user=user,
