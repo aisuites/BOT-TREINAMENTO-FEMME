@@ -253,6 +253,9 @@ async function sendChatMessage(text, selections) {
     if (currentSessionId) {
       formData.append('session_id', currentSessionId);
     }
+    if (selections.area) {
+      formData.append('area_id', selections.area);
+    }
     
     // Obter URL da view Django (deve estar definida no template)
     const chatMessageUrl = window.FEMME_URLS?.chatMessage || '/chat/message/';
