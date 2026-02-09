@@ -100,11 +100,16 @@ def faq_data(request):
 def chat_message(request):
     """API endpoint para enviar mensagem ao chat"""
     from .services import chat_service
+    import logging
+    logger = logging.getLogger(__name__)
     
     message = request.POST.get('message', '').strip()
     convenio_id = request.POST.get('convenio_id')
     session_id = request.POST.get('session_id')
     area_id = request.POST.get('area_id')
+    
+    # Log para debug
+    logger.info(f"[CHAT] Recebido - convenio_id: {convenio_id}, area_id: {area_id}, session_id: {session_id}")
     
     if not message:
         return JsonResponse({
