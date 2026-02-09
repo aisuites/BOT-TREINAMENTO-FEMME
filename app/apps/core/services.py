@@ -285,7 +285,7 @@ class ChatService:
                     area_id=area_id
                 )
             
-            # 2. Salvar mensagem do usuário
+            # 2. Salvar mensagem do usuário (temporária, será atualizada depois)
             user_message = ChatMessage.objects.create(
                 session=session,
                 message_type=ChatMessage.USER,
@@ -307,6 +307,10 @@ class ChatService:
                 area_id=area_id
             )
             retrieval_latency = int((time.time() - retrieval_start) * 1000)
+            
+            # Determinar se usou contexto (RAG/GPT) ou não (FAQ)
+            had_context = len(similar_chunks) > 0
+            
             logger.info(f"[RAG] Chunks encontrados: {len(similar_chunks)}")
             if similar_chunks:
                 logger.info(f"[RAG] Top 3 chunks: {[(c.title, f'{s:.3f}') for c, s in similar_chunks[:3]]}")
@@ -343,16 +347,21 @@ class ChatService:
             
             bot_response = response.choices[0].message.content
             
-            # 9. Salvar mensagem do bot
+            # 9. Atualizar mensagem do usuário com had_context
+            user_message.had_context = had_context
+            user_message.save(update_fields=['had_context'])
+            
+            # 10. Salvar mensagem do bot
             bot_message = ChatMessage.objects.create(
                 session=session,
                 message_type=ChatMessage.BOT,
                 content=bot_response,
                 area_id=area_id,
-                convenio=convenio
+                convenio=convenio,
+                had_context=had_context
             )
             
-            # 10. Salvar métricas
+            # 11. Salvar métricas
             total_latency = int((time.time() - start_time) * 1000)
             
             # Calcular custos (aproximados)
