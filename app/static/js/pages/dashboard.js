@@ -92,6 +92,10 @@ function clearAlert() {
 function getSelections({ silent = false } = {}) {
   const missing = [];
   
+  if (!elements.areaSelect || !elements.areaSelect.value) {
+    missing.push('Área de atuação');
+  }
+  
   if (!elements.convenioSelect || !elements.convenioSelect.value) {
     missing.push('Convênio');
   }
@@ -105,7 +109,7 @@ function getSelections({ silent = false } = {}) {
   
   clearAlert();
   return {
-    area: elements.areaSelect ? elements.areaSelect.value || null : null,
+    area: elements.areaSelect.value,
     convenio: elements.convenioSelect.value,
   };
 }
@@ -363,9 +367,9 @@ function initEventListeners() {
       const text = elements.chatInput.value.trim();
       if (!text) return;
       
-      const selections = getSelections({ silent: true });
+      const selections = getSelections();
       if (!selections) {
-        showAlert('Selecione um convênio antes de enviar mensagens.');
+        // Mensagem de erro já foi exibida por getSelections()
         return;
       }
       
