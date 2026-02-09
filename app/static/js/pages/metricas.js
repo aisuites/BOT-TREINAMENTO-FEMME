@@ -272,6 +272,9 @@ function renderizarGraficoArea() {
   
   const dados = state.dados.perguntas_por_area;
   
+  // Atualizar tabela (sempre, mesmo se vazio)
+  atualizarTabela('tabela-area', dados, 'area');
+  
   if (dados.length === 0) {
     ctx.font = '16px Arial';
     ctx.fillStyle = '#999';
@@ -310,9 +313,6 @@ function renderizarGraficoArea() {
       }
     }
   });
-  
-  // Atualizar tabela
-  atualizarTabela('tabela-area', dados, 'area');
 }
 
 function renderizarGraficoConvenio() {

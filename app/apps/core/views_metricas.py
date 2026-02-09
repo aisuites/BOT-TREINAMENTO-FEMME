@@ -257,8 +257,14 @@ def _get_totais(data_inicio, data_fim, limite_detalhado):
             created_at__date__range=[data_inicio, data_fim]
         )
         
+        # Métricas são associadas às mensagens do bot, não do usuário
+        mensagens_bot = ChatMessage.objects.filter(
+            message_type='bot',
+            created_at__date__range=[data_inicio, data_fim]
+        )
+        
         metricas = ChatMetrics.objects.filter(
-            message__in=perguntas
+            message__in=mensagens_bot
         ).aggregate(
             custo_embedding=Sum('embedding_cost_cents'),
             custo_llm=Sum('llm_cost_cents'),
