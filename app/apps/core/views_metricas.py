@@ -273,19 +273,19 @@ def _get_totais(data_inicio, data_fim, limite_detalhado):
         )
         
         # Converter centavos para reais
-        custo_embedding = (metricas['custo_embedding'] or 0) / 100
-        custo_llm = (metricas['custo_llm'] or 0) / 100
-        custo_total = (metricas['custo_total'] or 0) / 100
+        custo_embedding = float((metricas['custo_embedding'] or 0)) / 100
+        custo_llm = float((metricas['custo_llm'] or 0)) / 100
+        custo_total = float((metricas['custo_total'] or 0)) / 100
         
         return {
             'total_perguntas': perguntas.count(),
             'perguntas_gpt': perguntas.filter(had_context=True).count(),
             'perguntas_faq': perguntas.filter(had_context=False).count(),
             'usuarios_unicos': perguntas.values('session__user').distinct().count(),
-            'custo_embedding': round(custo_embedding, 6),
-            'custo_llm': round(custo_llm, 6),
-            'custo_total': round(custo_total, 6),
-            'tokens_total': metricas['tokens_total'] or 0
+            'custo_embedding': float(round(custo_embedding, 6)),
+            'custo_llm': float(round(custo_llm, 6)),
+            'custo_total': float(round(custo_total, 6)),
+            'tokens_total': int(metricas['tokens_total'] or 0)
         }
     else:
         # Dados agregados
@@ -305,24 +305,24 @@ def _get_totais(data_inicio, data_fim, limite_detalhado):
             tokens_total=Sum('tokens_total')
         )
         
-        total_perguntas = agregados['total_perguntas'] or 0
-        perguntas_gpt = agregados['perguntas_gpt'] or 0
-        perguntas_faq = agregados['perguntas_faq'] or 0
-        usuarios_unicos = agregados['usuarios_unicos'] or 0
+        total_perguntas = int(agregados['total_perguntas'] or 0)
+        perguntas_gpt = int(agregados['perguntas_gpt'] or 0)
+        perguntas_faq = int(agregados['perguntas_faq'] or 0)
+        usuarios_unicos = int(agregados['usuarios_unicos'] or 0)
         
-        # Converter centavos para centavos USD (já está em centavos)
-        custo_embedding = (agregados['custo_embedding'] or 0) / 100
-        custo_llm = (agregados['custo_llm'] or 0) / 100
-        custo_total = (agregados['custo_total'] or 0) / 100
-        tokens_total = agregados['tokens_total'] or 0
+        # Converter centavos para reais
+        custo_embedding = float(agregados['custo_embedding'] or 0) / 100
+        custo_llm = float(agregados['custo_llm'] or 0) / 100
+        custo_total = float(agregados['custo_total'] or 0) / 100
+        tokens_total = int(agregados['tokens_total'] or 0)
         
         return {
             'total_perguntas': total_perguntas,
             'perguntas_gpt': perguntas_gpt,
             'perguntas_faq': perguntas_faq,
             'usuarios_unicos': usuarios_unicos,
-            'custo_embedding': round(custo_embedding, 6),
-            'custo_llm': round(custo_llm, 6),
-            'custo_total': round(custo_total, 6),
+            'custo_embedding': float(round(custo_embedding, 6)),
+            'custo_llm': float(round(custo_llm, 6)),
+            'custo_total': float(round(custo_total, 6)),
             'tokens_total': tokens_total
         }
