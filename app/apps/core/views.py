@@ -167,9 +167,15 @@ def campanhas(request):
 @login_required
 def videos(request):
     """Página de Vídeos de Treinamento"""
+    from .models import Video
+    
+    # Buscar vídeos ativos ordenados
+    videos_list = Video.objects.filter(active=True).order_by('order', '-created_at')
+    
     context = {
         'page_title': 'Vídeos de Treinamento',
         'page_description': 'Acesse materiais de treinamento e capacitação.',
+        'videos': videos_list,
     }
     return render(request, 'core/videos.html', context)
 

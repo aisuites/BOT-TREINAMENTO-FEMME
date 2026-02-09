@@ -16,7 +16,8 @@ from .models import (
     SystemPromptTemplate,
     Area, Convenio, Faq,
     ChunkTemplate, KnowledgeChunk,
-    ChatSession, ChatMessage, ChatMetrics
+    ChatSession, ChatMessage, ChatMetrics,
+    Video
 )
 
 logger = logging.getLogger(__name__)
@@ -1118,6 +1119,63 @@ class ChatMetricsAdmin(admin.ModelAdmin):
         )
     total_latency_display.short_description = 'Latência Total'
     
+
+
+# ============================================
+# VÍDEOS
+# ============================================
+
+@admin.register(Video)
+class VideoAdmin(admin.ModelAdmin):
+    """Admin para gerenciamento de vídeos."""
+    
+    list_display = ['title', 'video_type_display', 'order', 'active', 'created_at']
+    list_filter = ['active', 'created_at']
+    search_fields = ['title', 'description']
+    list_editable = ['order', 'active']
+    ordering = ['order', '-created_at']
+    
+    fieldsets = (
+        ('Informações Básicas', {
+            'fields': ('title', 'description', 'order', 'active')
+        }),
+        ('Vídeo', {
+            'fields': ('video_file', 'video_url'),
+            'description': 'Forneça UM dos dois: arquivo de vídeo OU URL (não ambos)'
+        }),
+        ('Miniatura (Opcional)', {
+            'fields': ('thumbnail',),
+            'classes': ('collapse',)
+        }),
+    )
+    
+    readonly_fields = []
+    
+    def video_type_display(self, obj):
+        """Exibe tipo de vídeo."""
+        if obj.video_file:
+            return format_html('<span style="color: blue;">📁 Upload</span>')
+        elif obj.video_url:
+            return format_html('<span style="color: green;">🔗 URL</span>')
+        return format_html('<span style="color: gray;">-</span>')
+    video_type_display.short_description = 'Tipo'
+    
+    def active_badge(self, obj):
+        """Badge de status ativo/inativo."""
+        if obj.active:
+            return format_html('<span style="color: green;">✓ Ativo</span>')
+        return format_html('<span style="color: red;">✗ Inativo</span>')
+    active_badge.short_description = 'Status'
+    
+    def save_model(self, request, obj, form, change):
+        """Validação ao salvar."""
+        try:
+            obj.full_clean()
+            super().save_model(request, obj, form, change)
+            messages.success(request, f'Vídeo "{obj.title}" salvo com sucesso!')
+        except Exception as e:
+            messages.error(request, f'Erro ao salvar: {str(e)}')
+            raise
 
 
 # ============================================

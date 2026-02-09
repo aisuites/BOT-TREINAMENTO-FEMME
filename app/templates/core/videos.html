@@ -14,93 +14,55 @@
   <!-- Content Grid -->
   <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
     
-    <!-- Vídeo 1 -->
-    <section class="card">
-      <div class="card-header">
-        <h2 class="card-title">Treinamento Inicial</h2>
+    {% if videos %}
+      {% for video in videos %}
+      <!-- Vídeo: {{ video.title }} -->
+      <section class="card">
+        <div class="card-header">
+          <h2 class="card-title">{{ video.title }}</h2>
+        </div>
+        
+        <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: var(--radius-lg); margin-bottom: var(--spacing-3);">
+          {% if video.is_external %}
+            <!-- Vídeo externo (URL) -->
+            <iframe 
+              src="{{ video.embed_url }}"
+              style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0;"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen
+              loading="lazy"
+              title="{{ video.title }}"
+            ></iframe>
+          {% else %}
+            <!-- Vídeo upload local -->
+            <video 
+              controls
+              style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: contain;"
+              {% if video.thumbnail %}poster="{{ video.thumbnail.url }}"{% endif %}
+            >
+              <source src="{{ video.video_file.url }}" type="video/mp4">
+              Seu navegador não suporta a tag de vídeo.
+            </video>
+          {% endif %}
+        </div>
+        
+        {% if video.description %}
+        <p class="card-subtitle">
+          {{ video.description }}
+        </p>
+        {% endif %}
+      </section>
+      {% endfor %}
+    {% else %}
+      <!-- Mensagem quando não há vídeos -->
+      <div class="col-span-2">
+        <div class="card">
+          <p class="text-center text-muted">
+            Nenhum vídeo disponível no momento. Os vídeos serão adicionados em breve.
+          </p>
+        </div>
       </div>
-      
-      <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: var(--radius-lg); margin-bottom: var(--spacing-3);">
-        <iframe 
-          src="https://www.youtube.com/embed/VIDEO_ID_1"
-          style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0;"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-          allowfullscreen
-          loading="lazy"
-          title="Vídeo de Treinamento Inicial"
-        ></iframe>
-      </div>
-      
-      <p class="card-subtitle">
-        Introdução aos processos e procedimentos básicos do FEMME.
-      </p>
-    </section>
-    
-    <!-- Vídeo 2 -->
-    <section class="card">
-      <div class="card-header">
-        <h2 class="card-title">Atendimento ao Cliente</h2>
-      </div>
-      
-      <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: var(--radius-lg); margin-bottom: var(--spacing-3);">
-        <iframe 
-          src="https://www.youtube.com/embed/VIDEO_ID_2"
-          style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0;"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-          allowfullscreen
-          loading="lazy"
-          title="Vídeo de Atendimento ao Cliente"
-        ></iframe>
-      </div>
-      
-      <p class="card-subtitle">
-        Boas práticas de atendimento e relacionamento com pacientes.
-      </p>
-    </section>
-    
-    <!-- Vídeo 3 -->
-    <section class="card">
-      <div class="card-header">
-        <h2 class="card-title">Convênios Médicos</h2>
-      </div>
-      
-      <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: var(--radius-lg); margin-bottom: var(--spacing-3);">
-        <iframe 
-          src="https://www.youtube.com/embed/VIDEO_ID_3"
-          style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0;"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-          allowfullscreen
-          loading="lazy"
-          title="Vídeo sobre Convênios Médicos"
-        ></iframe>
-      </div>
-      
-      <p class="card-subtitle">
-        Entenda as regras e procedimentos dos principais convênios.
-      </p>
-    </section>
-    
-    <!-- Vídeo 4 -->
-    <section class="card">
-      <div class="card-header">
-        <h2 class="card-title">Segurança e Qualidade</h2>
-      </div>
-      
-      <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: var(--radius-lg); margin-bottom: var(--spacing-3);">
-        <iframe 
-          src="https://www.youtube.com/embed/VIDEO_ID_4"
-          style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0;"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-          allowfullscreen
-          loading="lazy"
-          title="Vídeo sobre Segurança e Qualidade"
-        ></iframe>
-      </div>
-      
-      <p class="card-subtitle">
-        Protocolos de segurança e controle de qualidade no laboratório.
-      </p>
-    </section>
+    {% endif %}
     
   </div>
   

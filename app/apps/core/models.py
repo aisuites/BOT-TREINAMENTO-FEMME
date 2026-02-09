@@ -1476,6 +1476,105 @@ class ChatMetrics(models.Model):
 
 
 # ============================================
+# VÍDEOS
+# ============================================
+
+class Video(TimeStampedModel):
+    """
+    Vídeos gerenciáveis pelo admin para exibição na página de vídeos.
+    
+    Permite upload de arquivo ou URL externa (YouTube, Vimeo, etc).
+    """
+    title = models.CharField(
+        'título',
+        max_length=200,
+        help_text='Título do vídeo exibido no card'
+    )
+    description = models.TextField(
+        'descrição',
+        blank=True,
+        help_text='Descrição opcional do vídeo'
+    )
+    video_file = models.FileField(
+        'arquivo de vídeo',
+        upload_to='videos/',
+        blank=True,
+        null=True,
+        help_text='Upload de arquivo de vídeo (MP4, WebM, etc)'
+    )
+    video_url = models.URLField(
+        'URL do vídeo',
+        blank=True,
+        help_text='URL externa do vídeo (YouTube, Vimeo, etc)'
+    )
+    thumbnail = models.ImageField(
+        'miniatura',
+        upload_to='videos/thumbnails/',
+        blank=True,
+        null=True,
+        help_text='Imagem de capa do vídeo (opcional)'
+    )
+    order = models.PositiveIntegerField(
+        'ordem',
+        default=0,
+        help_text='Ordem de exibição (menor aparece primeiro)'
+    )
+    active = models.BooleanField(
+        'ativo',
+        default=True,
+        help_text='Se marcado, o vídeo será exibido na página'
+    )
+    
+    class Meta:
+        db_table = 'core_video'
+        verbose_name = 'vídeo'
+        verbose_name_plural = 'vídeos'
+        ordering = ['order', '-created_at']
+    
+    def __str__(self):
+        return self.title
+    
+    def clean(self):
+        """Validação: deve ter arquivo OU URL, não ambos."""
+        from django.core.exceptions import ValidationError
+        
+        if not self.video_file and not self.video_url:
+            raise ValidationError('Você deve fornecer um arquivo de vídeo OU uma URL.')
+        
+        if self.video_file and self.video_url:
+            raise ValidationError('Forneça apenas um: arquivo de vídeo OU URL (não ambos).')
+    
+    @property
+    def is_external(self):
+        """Retorna True se o vídeo é externo (URL)."""
+        return bool(self.video_url)
+    
+    @property
+    def embed_url(self):
+        """Converte URL do YouTube/Vimeo para formato embed."""
+        if not self.video_url:
+            return None
+        
+        url = self.video_url
+        
+        # YouTube
+        if 'youtube.com/watch?v=' in url:
+            video_id = url.split('watch?v=')[1].split('&')[0]
+            return f'https://www.youtube.com/embed/{video_id}'
+        elif 'youtu.be/' in url:
+            video_id = url.split('youtu.be/')[1].split('?')[0]
+            return f'https://www.youtube.com/embed/{video_id}'
+        
+        # Vimeo
+        elif 'vimeo.com/' in url:
+            video_id = url.split('vimeo.com/')[1].split('?')[0]
+            return f'https://player.vimeo.com/video/{video_id}'
+        
+        # Retorna URL original se não for YouTube/Vimeo
+        return url
+
+
+# ============================================
 # MÉTRICAS AGREGADAS
 # ============================================
 
