@@ -96,15 +96,12 @@ class ChatService:
         threshold = threshold or convenio.retrieval_threshold or DEFAULT_RETRIEVAL_THRESHOLD
         
         # Query base: chunks ativos do convênio com embedding
+        # Nota: área não filtra chunks, é apenas para métricas de uso
         queryset = KnowledgeChunk.objects.filter(
             convenio=convenio,
             active=True,
             embedding__isnull=False
         )
-        
-        # Filtrar por área se especificado
-        if area_id:
-            queryset = queryset.filter(area_id=area_id)
         
         # Busca vetorial com pgvector - ordenar por distância (menor = mais similar)
         queryset = queryset.annotate(
