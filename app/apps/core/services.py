@@ -289,7 +289,9 @@ class ChatService:
             user_message = ChatMessage.objects.create(
                 session=session,
                 message_type=ChatMessage.USER,
-                content=message
+                content=message,
+                area_id=area_id,
+                convenio=convenio
             )
             
             # 3. Gerar embedding da query
@@ -345,7 +347,9 @@ class ChatService:
             bot_message = ChatMessage.objects.create(
                 session=session,
                 message_type=ChatMessage.BOT,
-                content=bot_response
+                content=bot_response,
+                area_id=area_id,
+                convenio=convenio
             )
             
             # 10. Salvar métricas

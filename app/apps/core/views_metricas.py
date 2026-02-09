@@ -168,20 +168,20 @@ def _get_perguntas_por_area(data_inicio, data_fim, limite_detalhado):
     """Retorna perguntas agrupadas por área."""
     
     if data_inicio >= limite_detalhado:
-        # Dados detalhados
+        # Dados detalhados - buscar área da própria mensagem
         dados = ChatMessage.objects.filter(
             message_type='user',
             created_at__date__range=[data_inicio, data_fim],
-            session__area__isnull=False
+            area__isnull=False
         ).values(
-            'session__area__name'
+            'area__name'
         ).annotate(
             total=Count('id')
         ).order_by('-total')[:10]  # Top 10
         
         return [
             {
-                'area': item['session__area__name'],
+                'area': item['area__name'],
                 'total': item['total']
             }
             for item in dados

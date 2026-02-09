@@ -1119,6 +1119,26 @@ class ChatMessage(TimeStampedModel):
         verbose_name='sessão',
         help_text='Sessão à qual esta mensagem pertence'
     )
+    area = models.ForeignKey(
+        'Area',
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name='messages',
+        verbose_name='área',
+        db_index=True,
+        help_text='Área/unidade específica desta mensagem'
+    )
+    convenio = models.ForeignKey(
+        'Convenio',
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name='messages',
+        verbose_name='convênio',
+        db_index=True,
+        help_text='Convênio específico desta mensagem'
+    )
     message_type = models.CharField(
         'tipo',
         max_length=10,
